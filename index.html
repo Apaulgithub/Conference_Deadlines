@@ -637,16 +637,31 @@
         gap: 10px;
       }
     }
+  
+    
+    
+    /* Pure-CSS Screensaver Fallback (scrolls smoothly even if JS is blocked or still loading) */
+    @keyframes cssFallbackScroll {
+      0% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+      100% { -webkit-transform: translate3d(0, -50%, 0); transform: translate3d(0, -50%, 0); }
+    }
+    body:not(.js-ready) .scroll-track {
+      -webkit-animation: cssFallbackScroll 85s linear infinite;
+      animation: cssFallbackScroll 85s linear infinite;
+    }
+    body:not(.js-ready) .scroll-track:hover {
+      -webkit-animation-play-state: paused;
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Minimal Header Bar -->
     <header class="hud-bar">
       <div class="brand">
         <span id="liveDot" class="live-dot" title="Auto-sync active"></span>
         <h1 class="brand-title">AI Conference Deadlines</h1>
-        <span id="clockDisplay" class="brand-sub">A* &amp; A · Loading...</span>
+        <span id="clockDisplay" class="brand-sub">36 Venues &middot; A* &amp; A Schedule</span>
       </div>
 
       <div class="hud-controls">
@@ -661,14 +676,13 @@
         </div>
 
         <button id="tzBtn" class="btn-action" title="Toggle AoE (UTC-12) vs Local Time (Shortcut: T)">TZ: AoE</button>
-        <button id="speedBtn" class="btn-action" title="Change screensaver scroll speed">1.0×</button>
+        <button id="speedBtn" class="btn-action" title="Change screensaver scroll speed">1.0x</button>
         <button id="pauseBtn" class="btn-action" title="Pause / Resume scroll (Shortcut: Space)">Pause</button>
         <button id="syncBtn" class="btn-action" title="Check Hugging Face &amp; CCFDDL feeds now (Shortcut: R)">Sync</button>
         <button id="fsBtn" class="btn-action" title="Fullscreen screensaver (Shortcut: F)">Fullscreen</button>
       </div>
     </header>
 
-    <!-- Crisp Tabular Line Legend -->
     <div class="column-header">
       <div>Tier</div>
       <div>Conference</div>
@@ -678,18 +692,90 @@
       <div class="col-right">Countdown</div>
     </div>
 
-    <!-- Continuous Auto-Scrolling Line-by-Line Screensaver Viewport -->
     <main id="viewport" class="screensaver-viewport" aria-label="Scrolling AI conference deadlines">
       <div id="scrollTrack" class="scroll-track">
-        <div id="listPrimary" class="conf-list"></div>
-        <div id="listClone" class="conf-list" aria-hidden="true"></div>
+        <div id="listPrimary" class="conf-list">
+          <a class="conf-line " href="https://eacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="eacl" title="Conference of the European Chapter of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">EACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Aug 3, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eacl">~219d (est)</div></a>
+          <a class="conf-line " href="https://2028.ieeeicassp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icassp" title="IEEE International Conference on Acoustics, Speech and Signal Processing — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICASSP</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Tokyo, Japan · May 28-Jun 3, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icassp">~269d (est)</div></a>
+          <a class="conf-line astar-row" href="https://kr.org/" target="_blank" rel="noopener noreferrer" data-conf-key="kr" title="International Conference on Principles of Knowledge Representation and Reasoning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 23 ·</span><span class="paper-part">Paper: Apr 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="kr">122d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://iclr.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="iclr" title="International Conference on Learning Representations — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICLR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 18 ·</span><span class="paper-part">Paper: Sep 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="iclr">~272d (est)</div></a>
+          <a class="conf-line astar-row" href="https://iccv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="iccv" title="IEEE/CVF International Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICCV</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Hong Kong · Oct 3-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 4 ·</span><span class="paper-part">Paper: Mar 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="iccv">74d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://sigir.org/" target="_blank" rel="noopener noreferrer" data-conf-key="sigir" title="ACM SIGIR Conference on Research and Development in Information Retrieval — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">SIGIR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Jul 18-24, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 21, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="sigir">25d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://ecmlpkdd.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ecml-pkdd" title="European Conference on Machine Learning and Knowledge Discovery in Databases — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ECML-PKDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 5 ·</span><span class="paper-part">Paper: Mar 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="ecml-pkdd">75d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">CVPR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">June 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Nov 10 ·</span><span class="paper-part">Paper: Nov 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cvpr">~324d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icml.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="icml" title="International Conference on Machine Learning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICML</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="icml">26d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://kdd.org/kdd2027/" target="_blank" rel="noopener noreferrer" data-conf-key="kdd" title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Aug 1-5, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 18 ·</span><span class="paper-part">Cycle 2: Jan 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="kdd">29d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.wsdm-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="wsdm" title="ACM International Conference on Web Search and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WSDM</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Aug 6 ·</span><span class="paper-part">Paper: Aug 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wsdm">~229d (est)</div></a>
+          <a class="conf-line astar-row" href="https://learningtheory.org/" target="_blank" rel="noopener noreferrer" data-conf-key="colt" title="Annual Conference on Learning Theory — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">COLT</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Tokyo, Japan · Jun 28-Jul 2, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Jan 29, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="colt">33d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://wacv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="wacv" title="IEEE/CVF Winter Conference on Applications of Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">WACV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Winter 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jun 21 ·</span><span class="paper-part">Round 1: Jun 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wacv">~183d (est)</div></a>
+          <a class="conf-line " href="https://aistats.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aistats" title="International Conference on Artificial Intelligence and Statistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">AISTATS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 29 ·</span><span class="paper-part">Paper: Oct 6, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aistats">~283d (est)</div></a>
+          <a class="conf-line astar-row" href="https://eccv.ecva.net/" target="_blank" rel="noopener noreferrer" data-conf-key="eccv" title="European Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ECCV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 26 ·</span><span class="paper-part">Paper: Mar 5, 2028</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eccv">~434d (est)</div></a>
+          <a class="conf-line astar-row" href="https://www.ifaamas.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aamas" title="International Conference on Autonomous Agents and Multiagent Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAMAS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">May 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 1 ·</span><span class="paper-part">Paper: Oct 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aamas">~285d (est)</div></a>
+          <a class="conf-line astar-row" href="https://neurips.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="neurips" title="Advances in Neural Information Processing Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">NeurIPS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">December 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 7 ·</span><span class="paper-part">Paper: May 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="neurips">~138d (est)</div></a>
+          <a class="conf-line " href="https://coling.org/" target="_blank" rel="noopener noreferrer" data-conf-key="coling" title="International Conference on Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">COLING</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">2028 Cycle</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="coling">~289d (est)</div></a>
+          <a class="conf-line " href="https://naacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="naacl" title="Annual Conference of the North American Chapter of the ACL — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">NAACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 15, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="naacl">~292d (est)</div></a>
+          <a class="conf-line " href="https://www.isca-speech.org/" target="_blank" rel="noopener noreferrer" data-conf-key="interspeech" title="Annual Conference of the International Speech Communication Association — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">INTERSPEECH</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 9, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="interspeech">44d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.cikm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="cikm" title="ACM International Conference on Information and Knowledge Management — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CIKM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 15 ·</span><span class="paper-part">Paper: May 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cikm">~146d (est)</div></a>
+          <a class="conf-line astar-row" href="https://2027.emnlp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="emnlp" title="Conference on Empirical Methods in Natural Language Processing — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">EMNLP</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Riviera Maya, Mexico · Nov 2-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Apr 5, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="emnlp">99d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.corl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="corl" title="Conference on Robot Learning — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CoRL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Paris, France · Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: May 27, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="corl">~151d (est)</div></a>
+          <a class="conf-line " href="https://recsys.acm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="recsys" title="ACM Conference on Recommender Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">RecSys</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 1 ·</span><span class="paper-part">Paper: Apr 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="recsys">102d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.thewebconf.org/" target="_blank" rel="noopener noreferrer" data-conf-key="www" title="The ACM Web Conference (TheWebConf) — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WWW</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 18 ·</span><span class="paper-part">Paper: Oct 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="www">~302d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icaps-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icaps" title="International Conference on Automated Planning and Scheduling — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICAPS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Summer 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Dec 7 ·</span><span class="paper-part">Paper: Dec 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icaps">~352d (est)</div></a>
+          <a class="conf-line astar-row" href="https://jmlr.org/tmlr/" target="_blank" rel="noopener noreferrer" data-conf-key="tmlr" title="Transactions on Machine Learning Research — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">TMLR</span><span class="conf-year">Rolling</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">OpenReview · J2C Track (NeurIPS / ICLR / ICML)</span></div><div class="status-cell"><span class="status-pill status-rolling">↻ REOPENS JAN 2</span></div><div class="deadline-cell"><span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens Jan 2, 2027</span></div><div class="countdown-cell cd-rolling" data-cd-for="tmlr">04d 12h 12m 00s</div></a>
+          <a class="conf-line astar-row" href="https://www.sigmm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acmmm" title="ACM International Conference on Multimedia — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACM MM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 6 ·</span><span class="paper-part">Paper: Apr 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="acmmm">~107d (est)</div></a>
+          <a class="conf-line urgent-row" href="https://2027.aclweb.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acl" title="Annual Meeting of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Kyoto, Japan · Aug 2027</span></div><div class="status-cell"><span class="status-pill status-urgent">● CLOSING SOON</span></div><div class="deadline-cell"><span class="paper-part">ARR Paper: Jan 4, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-urgent" data-cd-for="acl">08d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://miccai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="miccai" title="Medical Image Computing and Computer Assisted Intervention — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">MICCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 11 ·</span><span class="paper-part">Paper: Feb 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="miccai">60d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://roboticsconference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="rss" title="Robotics: Science and Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">RSS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Stage 2: Apr 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="rss">110d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.auai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="uai" title="Conference on Uncertainty in Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">UAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Toronto, Canada · Aug 16-20, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 26, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="uai">61d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra" target="_blank" rel="noopener noreferrer" data-conf-key="icra" title="IEEE International Conference on Robotics and Automation — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICRA</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Rio de Janeiro, Brazil · May 15-19, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 15, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-est" data-cd-for="icra">~262d (est)</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/" target="_blank" rel="noopener noreferrer" data-conf-key="iros" title="IEEE/RSJ International Conference on Intelligent Robots and Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">IROS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Mar 1, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-normal" data-cd-for="iros">63d 20h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener noreferrer" data-conf-key="aaai" title="AAAI Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAAI</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">February 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jul 21 ·</span><span class="paper-part">Paper: Jul 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aaai">~213d (est)</div></a>
+          <a class="conf-line astar-row" href="https://ijcai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ijcai" title="International Joint Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">IJCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">August 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 4 ·</span><span class="paper-part">Paper: Jan 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="ijcai">15d 00h 11m 59s</div></a>
+        </div>
+        <div id="listClone" class="conf-list" aria-hidden="true">
+          <a class="conf-line " href="https://eacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="eacl" title="Conference of the European Chapter of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">EACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Aug 3, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eacl">~219d (est)</div></a>
+          <a class="conf-line " href="https://2028.ieeeicassp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icassp" title="IEEE International Conference on Acoustics, Speech and Signal Processing — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICASSP</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Tokyo, Japan · May 28-Jun 3, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icassp">~269d (est)</div></a>
+          <a class="conf-line astar-row" href="https://kr.org/" target="_blank" rel="noopener noreferrer" data-conf-key="kr" title="International Conference on Principles of Knowledge Representation and Reasoning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 23 ·</span><span class="paper-part">Paper: Apr 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="kr">122d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://iclr.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="iclr" title="International Conference on Learning Representations — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICLR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 18 ·</span><span class="paper-part">Paper: Sep 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="iclr">~272d (est)</div></a>
+          <a class="conf-line astar-row" href="https://iccv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="iccv" title="IEEE/CVF International Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICCV</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Hong Kong · Oct 3-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 4 ·</span><span class="paper-part">Paper: Mar 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="iccv">74d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://sigir.org/" target="_blank" rel="noopener noreferrer" data-conf-key="sigir" title="ACM SIGIR Conference on Research and Development in Information Retrieval — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">SIGIR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Jul 18-24, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 21, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="sigir">25d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://ecmlpkdd.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ecml-pkdd" title="European Conference on Machine Learning and Knowledge Discovery in Databases — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ECML-PKDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 5 ·</span><span class="paper-part">Paper: Mar 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="ecml-pkdd">75d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">CVPR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">June 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Nov 10 ·</span><span class="paper-part">Paper: Nov 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cvpr">~324d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icml.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="icml" title="International Conference on Machine Learning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICML</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="icml">26d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://kdd.org/kdd2027/" target="_blank" rel="noopener noreferrer" data-conf-key="kdd" title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Aug 1-5, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 18 ·</span><span class="paper-part">Cycle 2: Jan 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="kdd">29d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.wsdm-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="wsdm" title="ACM International Conference on Web Search and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WSDM</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Aug 6 ·</span><span class="paper-part">Paper: Aug 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wsdm">~229d (est)</div></a>
+          <a class="conf-line astar-row" href="https://learningtheory.org/" target="_blank" rel="noopener noreferrer" data-conf-key="colt" title="Annual Conference on Learning Theory — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">COLT</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Tokyo, Japan · Jun 28-Jul 2, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Jan 29, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="colt">33d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://wacv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="wacv" title="IEEE/CVF Winter Conference on Applications of Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">WACV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Winter 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jun 21 ·</span><span class="paper-part">Round 1: Jun 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wacv">~183d (est)</div></a>
+          <a class="conf-line " href="https://aistats.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aistats" title="International Conference on Artificial Intelligence and Statistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">AISTATS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 29 ·</span><span class="paper-part">Paper: Oct 6, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aistats">~283d (est)</div></a>
+          <a class="conf-line astar-row" href="https://eccv.ecva.net/" target="_blank" rel="noopener noreferrer" data-conf-key="eccv" title="European Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ECCV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 26 ·</span><span class="paper-part">Paper: Mar 5, 2028</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eccv">~434d (est)</div></a>
+          <a class="conf-line astar-row" href="https://www.ifaamas.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aamas" title="International Conference on Autonomous Agents and Multiagent Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAMAS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">May 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 1 ·</span><span class="paper-part">Paper: Oct 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aamas">~285d (est)</div></a>
+          <a class="conf-line astar-row" href="https://neurips.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="neurips" title="Advances in Neural Information Processing Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">NeurIPS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">December 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 7 ·</span><span class="paper-part">Paper: May 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="neurips">~138d (est)</div></a>
+          <a class="conf-line " href="https://coling.org/" target="_blank" rel="noopener noreferrer" data-conf-key="coling" title="International Conference on Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">COLING</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">2028 Cycle</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="coling">~289d (est)</div></a>
+          <a class="conf-line " href="https://naacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="naacl" title="Annual Conference of the North American Chapter of the ACL — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">NAACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 15, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="naacl">~292d (est)</div></a>
+          <a class="conf-line " href="https://www.isca-speech.org/" target="_blank" rel="noopener noreferrer" data-conf-key="interspeech" title="Annual Conference of the International Speech Communication Association — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">INTERSPEECH</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 9, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="interspeech">44d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.cikm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="cikm" title="ACM International Conference on Information and Knowledge Management — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CIKM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 15 ·</span><span class="paper-part">Paper: May 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cikm">~146d (est)</div></a>
+          <a class="conf-line astar-row" href="https://2027.emnlp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="emnlp" title="Conference on Empirical Methods in Natural Language Processing — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">EMNLP</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Riviera Maya, Mexico · Nov 2-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Apr 5, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="emnlp">99d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.corl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="corl" title="Conference on Robot Learning — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CoRL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Paris, France · Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: May 27, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="corl">~151d (est)</div></a>
+          <a class="conf-line " href="https://recsys.acm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="recsys" title="ACM Conference on Recommender Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">RecSys</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 1 ·</span><span class="paper-part">Paper: Apr 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="recsys">102d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.thewebconf.org/" target="_blank" rel="noopener noreferrer" data-conf-key="www" title="The ACM Web Conference (TheWebConf) — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WWW</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 18 ·</span><span class="paper-part">Paper: Oct 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="www">~302d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icaps-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icaps" title="International Conference on Automated Planning and Scheduling — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICAPS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Summer 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Dec 7 ·</span><span class="paper-part">Paper: Dec 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icaps">~352d (est)</div></a>
+          <a class="conf-line astar-row" href="https://jmlr.org/tmlr/" target="_blank" rel="noopener noreferrer" data-conf-key="tmlr" title="Transactions on Machine Learning Research — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">TMLR</span><span class="conf-year">Rolling</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">OpenReview · J2C Track (NeurIPS / ICLR / ICML)</span></div><div class="status-cell"><span class="status-pill status-rolling">↻ REOPENS JAN 2</span></div><div class="deadline-cell"><span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens Jan 2, 2027</span></div><div class="countdown-cell cd-rolling" data-cd-for="tmlr">04d 12h 12m 00s</div></a>
+          <a class="conf-line astar-row" href="https://www.sigmm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acmmm" title="ACM International Conference on Multimedia — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACM MM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 6 ·</span><span class="paper-part">Paper: Apr 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="acmmm">~107d (est)</div></a>
+          <a class="conf-line urgent-row" href="https://2027.aclweb.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acl" title="Annual Meeting of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Kyoto, Japan · Aug 2027</span></div><div class="status-cell"><span class="status-pill status-urgent">● CLOSING SOON</span></div><div class="deadline-cell"><span class="paper-part">ARR Paper: Jan 4, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-urgent" data-cd-for="acl">08d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://miccai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="miccai" title="Medical Image Computing and Computer Assisted Intervention — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">MICCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 11 ·</span><span class="paper-part">Paper: Feb 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="miccai">60d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://roboticsconference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="rss" title="Robotics: Science and Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">RSS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Stage 2: Apr 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="rss">110d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.auai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="uai" title="Conference on Uncertainty in Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">UAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Toronto, Canada · Aug 16-20, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 26, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="uai">61d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra" target="_blank" rel="noopener noreferrer" data-conf-key="icra" title="IEEE International Conference on Robotics and Automation — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICRA</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Rio de Janeiro, Brazil · May 15-19, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 15, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-est" data-cd-for="icra">~262d (est)</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/" target="_blank" rel="noopener noreferrer" data-conf-key="iros" title="IEEE/RSJ International Conference on Intelligent Robots and Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">IROS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Mar 1, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-normal" data-cd-for="iros">63d 20h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener noreferrer" data-conf-key="aaai" title="AAAI Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAAI</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">February 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jul 21 ·</span><span class="paper-part">Paper: Jul 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aaai">~213d (est)</div></a>
+          <a class="conf-line astar-row" href="https://ijcai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ijcai" title="International Joint Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">IJCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">August 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 4 ·</span><span class="paper-part">Paper: Jan 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="ijcai">15d 00h 11m 59s</div></a>
+        </div>
       </div>
     </main>
 
-    <!-- Whisper-Quiet Status Footer -->
     <footer class="footer-bar">
       <div class="sync-status">
-        <span id="syncStatusText">Initializing baseline &amp; live community feeds (Hugging Face AI-Deadlines + CCFDDL)...</span>
+        <span id="syncStatusText">Curated A* &amp; A Schedule Active &middot; Auto-syncs live releases &amp; extensions from Hugging Face + CCFDDL</span>
       </div>
       <div class="footer-hints">
         <span><kbd class="kbd">Space</kbd> Pause</span>
@@ -701,1815 +787,1295 @@
   </div>
 
   <script>
-    (() => {
-      "use strict";
+(function () {
+  "use strict";
 
-      /* =========================================================================
-       * 1. CURATED A* & A AI CONFERENCE REGISTRY + BASELINE SCHEDULE
-       *    Includes upstream slugs for live auto-sync whenever dates are
-       *    officially released or extended in Hugging Face AI-Deadlines / CCFDDL.
-       * ========================================================================= */
-      const VENUE_REGISTRY = [
-        {
-          key: "tmlr",
-          title: "TMLR",
-          fullName: "Transactions on Machine Learning Research",
-          rank: "A*",
-          domain: "ML",
-          rolling: true,
-          link: "https://jmlr.org/tmlr/",
-          place: "OpenReview · J2C Track (NeurIPS / ICLR / ICML)"
-        },
-        {
-          key: "acl",
-          title: "ACL",
-          fullName: "Annual Meeting of the Association for Computational Linguistics",
-          rank: "A*",
-          domain: "NLP",
-          hfSlug: "acl",
-          ccfPath: "AI/acl",
-          year: 2027,
-          link: "https://2027.aclweb.org/",
-          place: "Kyoto, Japan · Aug 2027",
-          milestones: [
-            { label: "ARR Paper", abstractDeadline: null, deadline: "2027-01-04 23:59:59", timezone: "AoE" },
-            { label: "ARR Commit", abstractDeadline: "2027-01-04 23:59:59", deadline: "2027-03-15 23:59:59", timezone: "AoE" }
-          ],
-          deadline: "2027-01-04 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "ijcai",
-          title: "IJCAI",
-          fullName: "International Joint Conference on Artificial Intelligence",
-          rank: "A*",
-          domain: "AI",
-          hfSlug: "ijcai",
-          ccfPath: "AI/ijcai",
-          year: 2027,
-          link: "https://ijcai.org/",
-          place: "August 2027",
-          abstractDeadline: "2027-01-04 23:59:59",
-          deadline: "2027-01-11 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "sigir",
-          title: "SIGIR",
-          fullName: "ACM SIGIR Conference on Research and Development in Information Retrieval",
-          rank: "A*",
-          domain: "DM",
-          hfSlug: "sigir",
-          ccfPath: "DB/sigir",
-          year: 2027,
-          link: "https://sigir.org/",
-          place: "San Jose, USA · Jul 18–24, 2027",
-          abstractDeadline: "2027-01-14 23:59:59",
-          deadline: "2027-01-21 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "icml",
-          title: "ICML",
-          fullName: "International Conference on Machine Learning",
-          rank: "A*",
-          domain: "ML",
-          hfSlug: "icml",
-          ccfPath: "AI/icml",
-          year: 2027,
-          link: "https://icml.cc/",
-          place: "July 2027",
-          abstractDeadline: "2027-01-14 23:59:59",
-          deadline: "2027-01-22 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "kdd",
-          title: "KDD",
-          fullName: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
-          rank: "A*",
-          domain: "DM",
-          hfSlug: "kdd",
-          ccfPath: "DB/kdd",
-          year: 2027,
-          noteTag: "Cycle 2",
-          link: "https://kdd.org/kdd2027/",
-          place: "San Jose, USA · Aug 1–5, 2027",
-          abstractDeadline: "2027-01-18 23:59:59",
-          deadline: "2027-01-25 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "colt",
-          title: "COLT",
-          fullName: "Annual Conference on Learning Theory",
-          rank: "A*",
-          domain: "ML",
-          hfSlug: "colt",
-          ccfPath: "AI/colt",
-          year: 2027,
-          link: "https://learningtheory.org/",
-          place: "Tokyo, Japan · Jun 28–Jul 2, 2027",
-          abstractDeadline: null,
-          deadline: "2027-01-29 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "interspeech",
-          title: "INTERSPEECH",
-          fullName: "Annual Conference of the International Speech Communication Association",
-          rank: "A",
-          domain: "NLP",
-          hfSlug: "interspeech",
-          ccfPath: "AI/interspeech",
-          year: 2027,
-          link: "https://www.isca-speech.org/",
-          place: "September 2027",
-          abstractDeadline: null,
-          deadline: "2027-02-09 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "miccai",
-          title: "MICCAI",
-          fullName: "Medical Image Computing and Computer Assisted Intervention",
-          rank: "A",
-          domain: "CV",
-          hfSlug: "miccai",
-          ccfPath: "CG/miccai",
-          year: 2027,
-          link: "https://miccai.org/",
-          place: "Autumn 2027",
-          abstractDeadline: "2027-02-11 23:59:59",
-          deadline: "2027-02-25 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "uai",
-          title: "UAI",
-          fullName: "Conference on Uncertainty in Artificial Intelligence",
-          rank: "A",
-          domain: "ML",
-          hfSlug: "uai",
-          ccfPath: "AI/uai",
-          year: 2027,
-          link: "https://www.auai.org/",
-          place: "Toronto, Canada · Aug 16–20, 2027",
-          abstractDeadline: null,
-          deadline: "2027-02-26 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "iros",
-          title: "IROS",
-          fullName: "IEEE/RSJ International Conference on Intelligent Robots and Systems",
-          rank: "A",
-          domain: "RO",
-          hfSlug: "iros",
-          ccfPath: "AI/iros",
-          year: 2027,
-          link: "https://www.ieee-ras.org/",
-          place: "October 2027",
-          abstractDeadline: null,
-          deadline: "2027-03-01 23:59:59",
-          timezone: "UTC-8",
-          estimated: false
-        },
-        {
-          key: "iccv",
-          title: "ICCV",
-          fullName: "IEEE/CVF International Conference on Computer Vision",
-          rank: "A*",
-          domain: "CV",
-          hfSlug: "iccv",
-          ccfPath: "AI/iccv",
-          cycleYears: 2,
-          year: 2027,
-          link: "https://iccv.thecvf.com/",
-          place: "Hong Kong · Oct 3–7, 2027",
-          abstractDeadline: "2027-03-04 23:59:59",
-          deadline: "2027-03-11 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "ecml-pkdd",
-          title: "ECML-PKDD",
-          fullName: "European Conference on Machine Learning and Knowledge Discovery in Databases",
-          rank: "A",
-          domain: "ML",
-          hfSlug: "ecml-pkdd",
-          ccfPath: "AI/ecml",
-          year: 2027,
-          link: "https://ecmlpkdd.org/",
-          place: "September 2027",
-          abstractDeadline: "2027-03-05 23:59:59",
-          deadline: "2027-03-12 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "emnlp",
-          title: "EMNLP",
-          fullName: "Conference on Empirical Methods in Natural Language Processing",
-          rank: "A*",
-          domain: "NLP",
-          hfSlug: "emnlp",
-          ccfPath: "AI/emnlp",
-          year: 2027,
-          noteTag: "via ARR",
-          link: "https://2027.emnlp.org/",
-          place: "Riviera Maya, Mexico · Nov 2–7, 2027",
-          abstractDeadline: null,
-          deadline: "2027-04-05 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "recsys",
-          title: "RecSys",
-          fullName: "ACM Conference on Recommender Systems",
-          rank: "A",
-          domain: "DM",
-          hfSlug: "recsys",
-          year: 2027,
-          link: "https://recsys.acm.org/",
-          place: "September 2027",
-          abstractDeadline: "2027-04-01 23:59:59",
-          deadline: "2027-04-08 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "acmmm",
-          title: "ACM MM",
-          fullName: "ACM International Conference on Multimedia",
-          rank: "A*",
-          domain: "CV",
-          hfSlug: "acmmm",
-          ccfPath: "CG/mm",
-          year: 2027,
-          link: "https://www.sigmm.org/",
-          place: "October 2027",
-          abstractDeadline: "2027-04-06 23:59:59",
-          deadline: "2027-04-13 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "rss",
-          title: "RSS",
-          fullName: "Robotics: Science and Systems",
-          rank: "A*",
-          domain: "RO",
-          hfSlug: "rss",
-          ccfPath: "AI/rss",
-          year: 2027,
-          noteTag: "Stage 2",
-          link: "https://roboticsconference.org/",
-          place: "July 2027",
-          abstractDeadline: null,
-          deadline: "2027-04-16 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "kr",
-          title: "KR",
-          fullName: "International Conference on Principles of Knowledge Representation and Reasoning",
-          rank: "A*",
-          domain: "AI",
-          hfSlug: "kr",
-          ccfPath: "AI/kr",
-          year: 2027,
-          link: "https://kr.org/",
-          place: "Autumn 2027",
-          abstractDeadline: "2027-04-23 23:59:59",
-          deadline: "2027-04-28 23:59:59",
-          timezone: "AoE",
-          estimated: false
-        },
-        {
-          key: "neurips",
-          title: "NeurIPS",
-          fullName: "Advances in Neural Information Processing Systems",
-          rank: "A*",
-          domain: "ML",
-          hfSlug: "neurips",
-          ccfPath: "AI/nips",
-          year: 2027,
-          link: "https://neurips.cc/",
-          place: "December 2027",
-          abstractDeadline: "2027-05-07 23:59:59",
-          deadline: "2027-05-14 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "cikm",
-          title: "CIKM",
-          fullName: "ACM International Conference on Information and Knowledge Management",
-          rank: "A",
-          domain: "DM",
-          hfSlug: "cikm",
-          ccfPath: "DB/cikm",
-          year: 2027,
-          link: "https://www.cikm.org/",
-          place: "October 2027",
-          abstractDeadline: "2027-05-15 23:59:59",
-          deadline: "2027-05-22 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "corl",
-          title: "CoRL",
-          fullName: "Conference on Robot Learning",
-          rank: "A",
-          domain: "RO",
-          hfSlug: "corl",
-          ccfPath: "AI/corl",
-          year: 2027,
-          link: "https://www.corl.org/",
-          place: "Paris, France · Autumn 2027",
-          abstractDeadline: null,
-          deadline: "2027-05-27 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "wacv",
-          title: "WACV",
-          fullName: "IEEE/CVF Winter Conference on Applications of Computer Vision",
-          rank: "A",
-          domain: "CV",
-          hfSlug: "wacv",
-          ccfPath: "AI/wacv",
-          year: 2028,
-          noteTag: "Round 1",
-          link: "https://wacv.thecvf.com/",
-          place: "Winter 2028",
-          abstractDeadline: "2027-06-21 23:59:59",
-          deadline: "2027-06-28 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "aaai",
-          title: "AAAI",
-          fullName: "AAAI Conference on Artificial Intelligence",
-          rank: "A*",
-          domain: "AI",
-          hfSlug: "aaai",
-          ccfPath: "AI/aaai",
-          year: 2028,
-          link: "https://aaai.org/conference/aaai/",
-          place: "February 2028",
-          abstractDeadline: "2027-07-21 23:59:59",
-          deadline: "2027-07-28 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "eacl",
-          title: "EACL",
-          fullName: "Conference of the European Chapter of the Association for Computational Linguistics",
-          rank: "A",
-          domain: "NLP",
-          hfSlug: "eacl",
-          ccfPath: "AI/eacl",
-          year: 2028,
-          noteTag: "via ARR",
-          link: "https://eacl.org/",
-          place: "Spring 2028",
-          abstractDeadline: null,
-          deadline: "2027-08-03 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "wsdm",
-          title: "WSDM",
-          fullName: "ACM International Conference on Web Search and Data Mining",
-          rank: "A*",
-          domain: "DM",
-          hfSlug: "wsdm",
-          ccfPath: "DB/wsdm",
-          year: 2028,
-          link: "https://www.wsdm-conference.org/",
-          place: "Spring 2028",
-          abstractDeadline: "2027-08-06 23:59:59",
-          deadline: "2027-08-13 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "icra",
-          title: "ICRA",
-          fullName: "IEEE International Conference on Robotics and Automation",
-          rank: "A",
-          domain: "RO",
-          hfSlug: "icra",
-          ccfPath: "AI/icra",
-          year: 2028,
-          link: "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra",
-          place: "Rio de Janeiro, Brazil · May 15–19, 2028",
-          abstractDeadline: null,
-          deadline: "2027-09-15 23:59:59",
-          timezone: "UTC-8",
-          estimated: true
-        },
-        {
-          key: "icassp",
-          title: "ICASSP",
-          fullName: "IEEE International Conference on Acoustics, Speech and Signal Processing",
-          rank: "A",
-          domain: "NLP",
-          hfSlug: "icassp",
-          ccfPath: "AI/icassp",
-          year: 2028,
-          link: "https://2028.ieeeicassp.org/",
-          place: "Tokyo, Japan · May 28–Jun 3, 2028",
-          abstractDeadline: null,
-          deadline: "2027-09-22 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "iclr",
-          title: "ICLR",
-          fullName: "International Conference on Learning Representations",
-          rank: "A*",
-          domain: "ML",
-          hfSlug: "iclr",
-          ccfPath: "AI/iclr",
-          year: 2028,
-          link: "https://iclr.cc/",
-          place: "Spring 2028",
-          abstractDeadline: "2027-09-18 23:59:59",
-          deadline: "2027-09-25 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "aistats",
-          title: "AISTATS",
-          fullName: "International Conference on Artificial Intelligence and Statistics",
-          rank: "A",
-          domain: "ML",
-          hfSlug: "aistats",
-          ccfPath: "AI/aistats",
-          year: 2028,
-          link: "https://aistats.org/",
-          place: "Spring 2028",
-          abstractDeadline: "2027-09-29 23:59:59",
-          deadline: "2027-10-06 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "aamas",
-          title: "AAMAS",
-          fullName: "International Conference on Autonomous Agents and Multiagent Systems",
-          rank: "A*",
-          domain: "AI",
-          hfSlug: "aamas",
-          ccfPath: "AI/aamas",
-          year: 2028,
-          link: "https://www.ifaamas.org/",
-          place: "May 2028",
-          abstractDeadline: "2027-10-01 23:59:59",
-          deadline: "2027-10-08 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "coling",
-          title: "COLING",
-          fullName: "International Conference on Computational Linguistics",
-          rank: "A",
-          domain: "NLP",
-          hfSlug: "coling",
-          ccfPath: "AI/coling",
-          year: 2028,
-          noteTag: "via ARR",
-          link: "https://coling.org/",
-          place: "2028 Cycle",
-          abstractDeadline: null,
-          deadline: "2027-10-12 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "naacl",
-          title: "NAACL",
-          fullName: "Annual Conference of the North American Chapter of the ACL",
-          rank: "A",
-          domain: "NLP",
-          hfSlug: "naacl",
-          ccfPath: "AI/naacl",
-          year: 2028,
-          noteTag: "via ARR",
-          link: "https://naacl.org/",
-          place: "Spring 2028",
-          abstractDeadline: null,
-          deadline: "2027-10-15 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "www",
-          title: "WWW",
-          fullName: "The ACM Web Conference (TheWebConf)",
-          rank: "A*",
-          domain: "DM",
-          hfSlug: "www",
-          ccfPath: "DB/www",
-          year: 2028,
-          link: "https://www.thewebconf.org/",
-          place: "Spring 2028",
-          abstractDeadline: "2027-10-18 23:59:59",
-          deadline: "2027-10-25 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "cvpr",
-          title: "CVPR",
-          fullName: "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
-          rank: "A*",
-          domain: "CV",
-          hfSlug: "cvpr",
-          ccfPath: "AI/cvpr",
-          year: 2028,
-          link: "https://cvpr.thecvf.com/",
-          place: "June 2028",
-          abstractDeadline: "2027-11-10 23:59:59",
-          deadline: "2027-11-16 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "icaps",
-          title: "ICAPS",
-          fullName: "International Conference on Automated Planning and Scheduling",
-          rank: "A*",
-          domain: "AI",
-          hfSlug: "icaps",
-          ccfPath: "AI/icaps",
-          year: 2028,
-          link: "https://icaps-conference.org/",
-          place: "Summer 2028",
-          abstractDeadline: "2027-12-07 23:59:59",
-          deadline: "2027-12-14 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        },
-        {
-          key: "eccv",
-          title: "ECCV",
-          fullName: "European Conference on Computer Vision",
-          rank: "A*",
-          domain: "CV",
-          hfSlug: "eccv",
-          ccfPath: "AI/eccv",
-          cycleYears: 2,
-          year: 2028,
-          link: "https://eccv.ecva.net/",
-          place: "Autumn 2028",
-          abstractDeadline: "2028-02-26 23:59:59",
-          deadline: "2028-03-05 23:59:59",
-          timezone: "AoE",
-          estimated: true
-        }
-      ];
-
-      const CACHE_STORAGE_KEY = "ai_conf_deadlines_live_v2";
-      const AUTO_SYNC_INTERVAL_MS = 30 * 60 * 1000; // Check upstream feeds every 30 minutes
-      const GRACE_PAST_MS = 2 * 60 * 60 * 1000;     // Roll forward 2 hours after deadline closes
-
-      /* =========================================================================
-       * 2. ZERO-DEPENDENCY YAML PARSER (Supports Hugging Face & CCFDDL schemas)
-       * ========================================================================= */
-      function stripYamlComment(rawLine) {
-        let inSingle = false;
-        let inDouble = false;
-        for (let i = 0; i < rawLine.length; i++) {
-          const ch = rawLine[i];
-          if (ch === "'" && !inDouble) {
-            if (inSingle && rawLine[i + 1] === "'") {
-              i++;
-              continue;
-            }
-            inSingle = !inSingle;
-          } else if (ch === '"' && !inSingle) {
-            if (inDouble && rawLine[i - 1] === "\\") continue;
-            inDouble = !inDouble;
-          } else if (ch === "#" && !inSingle && !inDouble) {
-            if (i === 0 || /\s/.test(rawLine[i - 1])) {
-              return rawLine.slice(0, i);
-            }
-          }
-        }
-        return rawLine;
+  /* =========================================================================
+   * 1. UNIVERSAL ES5 HELPERS (Compatible with all PCs, Safari, & Smart TVs)
+   * ========================================================================= */
+  function isArr(v) {
+    return Boolean(v) && Object.prototype.toString.call(v) === "[object Array]";
+  }
+  function isNumFinite(v) {
+    return typeof v === "number" && isFinite(v);
+  }
+  function pad2(n) {
+    var s = String(n);
+    return s.length < 2 ? "0" + s : s;
+  }
+  function startsWithStr(s, prefix) {
+    return String(s).indexOf(prefix) === 0;
+  }
+  function endsWithStr(s, suffix) {
+    var str = String(s);
+    return suffix === "" || str.slice(-suffix.length) === suffix;
+  }
+  function trimStr(s) {
+    return String(s == null ? "" : s).replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
+  }
+  function cloneObj(base, extra) {
+    var out = {};
+    var k;
+    if (base) {
+      for (k in base) {
+        if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
       }
-
-      function parseYamlScalar(val) {
-        const s = val.trim();
-        if (!s) return "";
-        if ((s.startsWith("'") && s.endsWith("'")) && s.length >= 2) {
-          return s.slice(1, -1).replace(/''/g, "'");
-        }
-        if ((s.startsWith('"') && s.endsWith('"')) && s.length >= 2) {
-          return s.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\");
-        }
-        if (s.startsWith("[") && s.endsWith("]")) {
-          const inner = s.slice(1, -1).trim();
-          if (!inner) return [];
-          return inner.split(",").map(item => parseYamlScalar(item));
-        }
-        if (s === "true") return true;
-        if (s === "false") return false;
-        if (s === "null" || s === "~") return null;
-        if (/^-?\d+$/.test(s)) return Number(s);
-        return s;
+    }
+    if (extra) {
+      for (k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) out[k] = extra[k];
       }
+    }
+    return out;
+  }
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-      function splitKeyVal(str) {
-        let inSingle = false;
-        let inDouble = false;
-        for (let i = 0; i < str.length; i++) {
-          const ch = str[i];
-          if (ch === "'" && !inDouble) inSingle = !inSingle;
-          else if (ch === '"' && !inSingle) inDouble = !inDouble;
-          else if (ch === ":" && !inSingle && !inDouble) {
-            const next = str[i + 1];
-            if (next === undefined || next === " " || next === "\t") {
-              return [str.slice(0, i).trim(), str.slice(i + 1).trim()];
-            }
-          }
+  /* =========================================================================
+   * 2. CURATED A* & A AI CONFERENCE REGISTRY (36 Premier Venues)
+   * ========================================================================= */
+  var VENUE_REGISTRY = [
+    { key: "tmlr", title: "TMLR", fullName: "Transactions on Machine Learning Research", rank: "A*", domain: "ML", rolling: true, link: "https://jmlr.org/tmlr/", place: "OpenReview · J2C Track (NeurIPS / ICLR / ICML)" },
+    { key: "acl", title: "ACL", fullName: "Annual Meeting of the Association for Computational Linguistics", rank: "A*", domain: "NLP", hfSlug: "acl", ccfPath: "AI/acl", year: 2027, link: "https://2027.aclweb.org/", place: "Kyoto, Japan · Aug 2027", milestones: [ { label: "ARR Paper", abstractDeadline: null, deadline: "2027-01-04 23:59:59", timezone: "AoE" }, { label: "ARR Commit", abstractDeadline: "2027-01-04 23:59:59", deadline: "2027-03-15 23:59:59", timezone: "AoE" } ], deadline: "2027-01-04 23:59:59", timezone: "AoE", estimated: false },
+    { key: "ijcai", title: "IJCAI", fullName: "International Joint Conference on Artificial Intelligence", rank: "A*", domain: "AI", hfSlug: "ijcai", ccfPath: "AI/ijcai", year: 2027, link: "https://ijcai.org/", place: "August 2027", abstractDeadline: "2027-01-04 23:59:59", deadline: "2027-01-11 23:59:59", timezone: "AoE", estimated: false },
+    { key: "sigir", title: "SIGIR", fullName: "ACM SIGIR Conference on Research and Development in Information Retrieval", rank: "A*", domain: "DM", hfSlug: "sigir", ccfPath: "DB/sigir", year: 2027, link: "https://sigir.org/", place: "San Jose, USA · Jul 18-24, 2027", abstractDeadline: "2027-01-14 23:59:59", deadline: "2027-01-21 23:59:59", timezone: "AoE", estimated: false },
+    { key: "icml", title: "ICML", fullName: "International Conference on Machine Learning", rank: "A*", domain: "ML", hfSlug: "icml", ccfPath: "AI/icml", year: 2027, link: "https://icml.cc/", place: "July 2027", abstractDeadline: "2027-01-14 23:59:59", deadline: "2027-01-22 23:59:59", timezone: "AoE", estimated: false },
+    { key: "kdd", title: "KDD", fullName: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining", rank: "A*", domain: "DM", hfSlug: "kdd", ccfPath: "DB/kdd", year: 2027, noteTag: "Cycle 2", link: "https://kdd.org/kdd2027/", place: "San Jose, USA · Aug 1-5, 2027", abstractDeadline: "2027-01-18 23:59:59", deadline: "2027-01-25 23:59:59", timezone: "AoE", estimated: false },
+    { key: "colt", title: "COLT", fullName: "Annual Conference on Learning Theory", rank: "A*", domain: "ML", hfSlug: "colt", ccfPath: "AI/colt", year: 2027, link: "https://learningtheory.org/", place: "Tokyo, Japan · Jun 28-Jul 2, 2027", abstractDeadline: null, deadline: "2027-01-29 23:59:59", timezone: "AoE", estimated: false },
+    { key: "interspeech", title: "INTERSPEECH", fullName: "Annual Conference of the International Speech Communication Association", rank: "A", domain: "NLP", hfSlug: "interspeech", ccfPath: "AI/interspeech", year: 2027, link: "https://www.isca-speech.org/", place: "September 2027", abstractDeadline: null, deadline: "2027-02-09 23:59:59", timezone: "AoE", estimated: false },
+    { key: "miccai", title: "MICCAI", fullName: "Medical Image Computing and Computer Assisted Intervention", rank: "A", domain: "CV", hfSlug: "miccai", ccfPath: "CG/miccai", year: 2027, link: "https://miccai.org/", place: "Autumn 2027", abstractDeadline: "2027-02-11 23:59:59", deadline: "2027-02-25 23:59:59", timezone: "AoE", estimated: false },
+    { key: "uai", title: "UAI", fullName: "Conference on Uncertainty in Artificial Intelligence", rank: "A", domain: "ML", hfSlug: "uai", ccfPath: "AI/uai", year: 2027, link: "https://www.auai.org/", place: "Toronto, Canada · Aug 16-20, 2027", abstractDeadline: null, deadline: "2027-02-26 23:59:59", timezone: "AoE", estimated: false },
+    { key: "iros", title: "IROS", fullName: "IEEE/RSJ International Conference on Intelligent Robots and Systems", rank: "A", domain: "RO", hfSlug: "iros", ccfPath: "AI/iros", year: 2027, link: "https://www.ieee-ras.org/", place: "October 2027", abstractDeadline: null, deadline: "2027-03-01 23:59:59", timezone: "UTC-8", estimated: false },
+    { key: "iccv", title: "ICCV", fullName: "IEEE/CVF International Conference on Computer Vision", rank: "A*", domain: "CV", hfSlug: "iccv", ccfPath: "AI/iccv", cycleYears: 2, year: 2027, link: "https://iccv.thecvf.com/", place: "Hong Kong · Oct 3-7, 2027", abstractDeadline: "2027-03-04 23:59:59", deadline: "2027-03-11 23:59:59", timezone: "AoE", estimated: false },
+    { key: "ecml-pkdd", title: "ECML-PKDD", fullName: "European Conference on Machine Learning and Knowledge Discovery in Databases", rank: "A", domain: "ML", hfSlug: "ecml-pkdd", ccfPath: "AI/ecml", year: 2027, link: "https://ecmlpkdd.org/", place: "September 2027", abstractDeadline: "2027-03-05 23:59:59", deadline: "2027-03-12 23:59:59", timezone: "AoE", estimated: false },
+    { key: "emnlp", title: "EMNLP", fullName: "Conference on Empirical Methods in Natural Language Processing", rank: "A*", domain: "NLP", hfSlug: "emnlp", ccfPath: "AI/emnlp", year: 2027, noteTag: "via ARR", link: "https://2027.emnlp.org/", place: "Riviera Maya, Mexico · Nov 2-7, 2027", abstractDeadline: null, deadline: "2027-04-05 23:59:59", timezone: "AoE", estimated: false },
+    { key: "recsys", title: "RecSys", fullName: "ACM Conference on Recommender Systems", rank: "A", domain: "DM", hfSlug: "recsys", year: 2027, link: "https://recsys.acm.org/", place: "September 2027", abstractDeadline: "2027-04-01 23:59:59", deadline: "2027-04-08 23:59:59", timezone: "AoE", estimated: false },
+    { key: "acmmm", title: "ACM MM", fullName: "ACM International Conference on Multimedia", rank: "A*", domain: "CV", hfSlug: "acmmm", ccfPath: "CG/mm", year: 2027, link: "https://www.sigmm.org/", place: "October 2027", abstractDeadline: "2027-04-06 23:59:59", deadline: "2027-04-13 23:59:59", timezone: "AoE", estimated: true },
+    { key: "rss", title: "RSS", fullName: "Robotics: Science and Systems", rank: "A*", domain: "RO", hfSlug: "rss", ccfPath: "AI/rss", year: 2027, noteTag: "Stage 2", link: "https://roboticsconference.org/", place: "July 2027", abstractDeadline: null, deadline: "2027-04-16 23:59:59", timezone: "AoE", estimated: false },
+    { key: "kr", title: "KR", fullName: "International Conference on Principles of Knowledge Representation and Reasoning", rank: "A*", domain: "AI", hfSlug: "kr", ccfPath: "AI/kr", year: 2027, link: "https://kr.org/", place: "Autumn 2027", abstractDeadline: "2027-04-23 23:59:59", deadline: "2027-04-28 23:59:59", timezone: "AoE", estimated: false },
+    { key: "neurips", title: "NeurIPS", fullName: "Advances in Neural Information Processing Systems", rank: "A*", domain: "ML", hfSlug: "neurips", ccfPath: "AI/nips", year: 2027, link: "https://neurips.cc/", place: "December 2027", abstractDeadline: "2027-05-07 23:59:59", deadline: "2027-05-14 23:59:59", timezone: "AoE", estimated: true },
+    { key: "cikm", title: "CIKM", fullName: "ACM International Conference on Information and Knowledge Management", rank: "A", domain: "DM", hfSlug: "cikm", ccfPath: "DB/cikm", year: 2027, link: "https://www.cikm.org/", place: "October 2027", abstractDeadline: "2027-05-15 23:59:59", deadline: "2027-05-22 23:59:59", timezone: "AoE", estimated: true },
+    { key: "corl", title: "CoRL", fullName: "Conference on Robot Learning", rank: "A", domain: "RO", hfSlug: "corl", ccfPath: "AI/corl", year: 2027, link: "https://www.corl.org/", place: "Paris, France · Autumn 2027", abstractDeadline: null, deadline: "2027-05-27 23:59:59", timezone: "AoE", estimated: true },
+    { key: "wacv", title: "WACV", fullName: "IEEE/CVF Winter Conference on Applications of Computer Vision", rank: "A", domain: "CV", hfSlug: "wacv", ccfPath: "AI/wacv", year: 2028, noteTag: "Round 1", link: "https://wacv.thecvf.com/", place: "Winter 2028", abstractDeadline: "2027-06-21 23:59:59", deadline: "2027-06-28 23:59:59", timezone: "AoE", estimated: true },
+    { key: "aaai", title: "AAAI", fullName: "AAAI Conference on Artificial Intelligence", rank: "A*", domain: "AI", hfSlug: "aaai", ccfPath: "AI/aaai", year: 2028, link: "https://aaai.org/conference/aaai/", place: "February 2028", abstractDeadline: "2027-07-21 23:59:59", deadline: "2027-07-28 23:59:59", timezone: "AoE", estimated: true },
+    { key: "eacl", title: "EACL", fullName: "Conference of the European Chapter of the Association for Computational Linguistics", rank: "A", domain: "NLP", hfSlug: "eacl", ccfPath: "AI/eacl", year: 2028, noteTag: "via ARR", link: "https://eacl.org/", place: "Spring 2028", abstractDeadline: null, deadline: "2027-08-03 23:59:59", timezone: "AoE", estimated: true },
+    { key: "wsdm", title: "WSDM", fullName: "ACM International Conference on Web Search and Data Mining", rank: "A*", domain: "DM", hfSlug: "wsdm", ccfPath: "DB/wsdm", year: 2028, link: "https://www.wsdm-conference.org/", place: "Spring 2028", abstractDeadline: "2027-08-06 23:59:59", deadline: "2027-08-13 23:59:59", timezone: "AoE", estimated: true },
+    { key: "icra", title: "ICRA", fullName: "IEEE International Conference on Robotics and Automation", rank: "A", domain: "RO", hfSlug: "icra", ccfPath: "AI/icra", year: 2028, link: "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra", place: "Rio de Janeiro, Brazil · May 15-19, 2028", abstractDeadline: null, deadline: "2027-09-15 23:59:59", timezone: "UTC-8", estimated: true },
+    { key: "icassp", title: "ICASSP", fullName: "IEEE International Conference on Acoustics, Speech and Signal Processing", rank: "A", domain: "NLP", hfSlug: "icassp", ccfPath: "AI/icassp", year: 2028, link: "https://2028.ieeeicassp.org/", place: "Tokyo, Japan · May 28-Jun 3, 2028", abstractDeadline: null, deadline: "2027-09-22 23:59:59", timezone: "AoE", estimated: true },
+    { key: "iclr", title: "ICLR", fullName: "International Conference on Learning Representations", rank: "A*", domain: "ML", hfSlug: "iclr", ccfPath: "AI/iclr", year: 2028, link: "https://iclr.cc/", place: "Spring 2028", abstractDeadline: "2027-09-18 23:59:59", deadline: "2027-09-25 23:59:59", timezone: "AoE", estimated: true },
+    { key: "aistats", title: "AISTATS", fullName: "International Conference on Artificial Intelligence and Statistics", rank: "A", domain: "ML", hfSlug: "aistats", ccfPath: "AI/aistats", year: 2028, link: "https://aistats.org/", place: "Spring 2028", abstractDeadline: "2027-09-29 23:59:59", deadline: "2027-10-06 23:59:59", timezone: "AoE", estimated: true },
+    { key: "aamas", title: "AAMAS", fullName: "International Conference on Autonomous Agents and Multiagent Systems", rank: "A*", domain: "AI", hfSlug: "aamas", ccfPath: "AI/aamas", year: 2028, link: "https://www.ifaamas.org/", place: "May 2028", abstractDeadline: "2027-10-01 23:59:59", deadline: "2027-10-08 23:59:59", timezone: "AoE", estimated: true },
+    { key: "coling", title: "COLING", fullName: "International Conference on Computational Linguistics", rank: "A", domain: "NLP", hfSlug: "coling", ccfPath: "AI/coling", year: 2028, noteTag: "via ARR", link: "https://coling.org/", place: "2028 Cycle", abstractDeadline: null, deadline: "2027-10-12 23:59:59", timezone: "AoE", estimated: true },
+    { key: "naacl", title: "NAACL", fullName: "Annual Conference of the North American Chapter of the ACL", rank: "A", domain: "NLP", hfSlug: "naacl", ccfPath: "AI/naacl", year: 2028, noteTag: "via ARR", link: "https://naacl.org/", place: "Spring 2028", abstractDeadline: null, deadline: "2027-10-15 23:59:59", timezone: "AoE", estimated: true },
+    { key: "www", title: "WWW", fullName: "The ACM Web Conference (TheWebConf)", rank: "A*", domain: "DM", hfSlug: "www", ccfPath: "DB/www", year: 2028, link: "https://www.thewebconf.org/", place: "Spring 2028", abstractDeadline: "2027-10-18 23:59:59", deadline: "2027-10-25 23:59:59", timezone: "AoE", estimated: true },
+    { key: "cvpr", title: "CVPR", fullName: "IEEE/CVF Conference on Computer Vision and Pattern Recognition", rank: "A*", domain: "CV", hfSlug: "cvpr", ccfPath: "AI/cvpr", year: 2028, link: "https://cvpr.thecvf.com/", place: "June 2028", abstractDeadline: "2027-11-10 23:59:59", deadline: "2027-11-16 23:59:59", timezone: "AoE", estimated: true },
+    { key: "icaps", title: "ICAPS", fullName: "International Conference on Automated Planning and Scheduling", rank: "A*", domain: "AI", hfSlug: "icaps", ccfPath: "AI/icaps", year: 2028, link: "https://icaps-conference.org/", place: "Summer 2028", abstractDeadline: "2027-12-07 23:59:59", deadline: "2027-12-14 23:59:59", timezone: "AoE", estimated: true },
+    { key: "eccv", title: "ECCV", fullName: "European Conference on Computer Vision", rank: "A*", domain: "CV", hfSlug: "eccv", ccfPath: "AI/eccv", cycleYears: 2, year: 2028, link: "https://eccv.ecva.net/", place: "Autumn 2028", abstractDeadline: "2028-02-26 23:59:59", deadline: "2028-03-05 23:59:59", timezone: "AoE", estimated: true }
+  ];
+
+  var CACHE_STORAGE_KEY = "ai_conf_deadlines_live_v3";
+  var AUTO_SYNC_INTERVAL_MS = 30 * 60 * 1000;
+  var GRACE_PAST_MS = 2 * 60 * 60 * 1000;
+  var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  /* =========================================================================
+   * 3. ZERO-DEPENDENCY YAML PARSER (Hugging Face AI-Deadlines & CCFDDL)
+   * ========================================================================= */
+  function stripYamlComment(rawLine) {
+    var inSingle = false;
+    var inDouble = false;
+    var i, ch;
+    for (i = 0; i < rawLine.length; i++) {
+      ch = rawLine.charAt(i);
+      if (ch === "'" && !inDouble) {
+        if (inSingle && rawLine.charAt(i + 1) === "'") { i++; continue; }
+        inSingle = !inSingle;
+      } else if (ch === "\"" && !inSingle) {
+        if (inDouble && rawLine.charAt(i - 1) === "\\") continue;
+        inDouble = !inDouble;
+      } else if (ch === "#" && !inSingle && !inDouble) {
+        if (i === 0 || /\s/.test(rawLine.charAt(i - 1))) {
+          return rawLine.slice(0, i);
         }
-        return null;
       }
+    }
+    return rawLine;
+  }
 
-      function parseSimpleYaml(yamlText) {
-        if (!yamlText || typeof yamlText !== "string") return null;
-        const rawLines = yamlText.replace(/^\uFEFF/, "").split(/\r?\n/);
-        const tokens = [];
+  function parseYamlScalar(val) {
+    var s = trimStr(val);
+    if (!s) return "";
+    if (startsWithStr(s, "'") && endsWithStr(s, "'") && s.length >= 2) {
+      return s.slice(1, -1).replace(/''/g, "'");
+    }
+    if (startsWithStr(s, "\"") && endsWithStr(s, "\"") && s.length >= 2) {
+      return s.slice(1, -1).replace(/\\\"/g, "\"").replace(/\\\\/g, "\\");
+    }
+    if (startsWithStr(s, "[") && endsWithStr(s, "]")) {
+      var inner = trimStr(s.slice(1, -1));
+      if (!inner) return [];
+      var parts = inner.split(",");
+      var arr = [];
+      for (var i = 0; i < parts.length; i++) arr.push(parseYamlScalar(parts[i]));
+      return arr;
+    }
+    if (s === "true") return true;
+    if (s === "false") return false;
+    if (s === "null" || s === "~") return null;
+    if (/^-?\d+$/.test(s)) return Number(s);
+    return s;
+  }
 
-        for (const raw of rawLines) {
-          const cleaned = stripYamlComment(raw);
-          const trimmed = cleaned.trim();
-          if (!trimmed || trimmed === "---" || trimmed === "...") continue;
-          const indent = cleaned.match(/^ */)[0].length;
-          tokens.push({ indent, text: trimmed });
+  function splitKeyVal(str) {
+    var inSingle = false;
+    var inDouble = false;
+    var i, ch, next;
+    for (i = 0; i < str.length; i++) {
+      ch = str.charAt(i);
+      if (ch === "'" && !inDouble) inSingle = !inSingle;
+      else if (ch === "\"" && !inSingle) inDouble = !inDouble;
+      else if (ch === ":" && !inSingle && !inDouble) {
+        next = i + 1 < str.length ? str.charAt(i + 1) : "";
+        if (next === "" || next === " " || next === "\t") {
+          return [trimStr(str.slice(0, i)), trimStr(str.slice(i + 1))];
         }
+      }
+    }
+    return null;
+  }
 
-        let idx = 0;
+  function parseSimpleYaml(yamlText) {
+    if (!yamlText || typeof yamlText !== "string") return null;
+    var rawLines = yamlText.replace(/^\uFEFF/, "").split(/\r?\n/);
+    var tokens = [];
+    var i, cleaned, trimmed, leadMatch;
+    for (i = 0; i < rawLines.length; i++) {
+      cleaned = stripYamlComment(rawLines[i]);
+      trimmed = trimStr(cleaned);
+      if (!trimmed || trimmed === "---" || trimmed === "...") continue;
+      leadMatch = cleaned.match(/^ */);
+      tokens.push({ indent: leadMatch ? leadMatch[0].length : 0, text: trimmed });
+    }
+    var st = { tokens: tokens, idx: 0 };
+    return parseYamlBlock(st, 0);
+  }
 
-        function parseBlock(minIndent) {
-          if (idx >= tokens.length || tokens[idx].indent < minIndent) return null;
-          const isList = tokens[idx].text === "-" || tokens[idx].text.startsWith("- ");
-          if (isList) {
-            const arr = [];
-            const listIndent = tokens[idx].indent;
-            while (idx < tokens.length && tokens[idx].indent === listIndent &&
-                   (tokens[idx].text === "-" || tokens[idx].text.startsWith("- "))) {
-              const rest = tokens[idx].text.slice(1).trim();
-              idx++;
-              if (!rest) {
-                arr.push(parseBlock(listIndent + 1));
-              } else {
-                const kv = splitKeyVal(rest);
-                if (kv) {
-                  const obj = {};
-                  const [k, v] = kv;
-                  if (v === "" || v === "|" || v === ">") {
-                    obj[k] = parseBlock(listIndent + 1) ?? "";
-                  } else {
-                    obj[k] = parseYamlScalar(v);
-                  }
-                  if (idx < tokens.length && tokens[idx].indent > listIndent) {
-                    const extra = parseMapFields(listIndent + 1);
-                    Object.assign(obj, extra);
-                  }
-                  arr.push(obj);
-                } else {
-                  arr.push(parseYamlScalar(rest));
-                }
-              }
-            }
-            return arr;
-          }
-          return parseMapFields(tokens[idx].indent);
-        }
-
-        function parseMapFields(mapIndent) {
-          const obj = {};
-          while (idx < tokens.length && tokens[idx].indent >= mapIndent) {
-            if (tokens[idx].indent > mapIndent) {
-              // Skip stray continuation lines safely
-              idx++;
-              continue;
-            }
-            if (tokens[idx].text === "-" || tokens[idx].text.startsWith("- ")) break;
-            const kv = splitKeyVal(tokens[idx].text);
-            if (!kv) {
-              idx++;
-              continue;
-            }
-            const [k, v] = kv;
-            idx++;
+  function parseYamlBlock(st, minIndent) {
+    var tokens = st.tokens;
+    if (st.idx >= tokens.length || tokens[st.idx].indent < minIndent) return null;
+    var isList = tokens[st.idx].text === "-" || startsWithStr(tokens[st.idx].text, "- ");
+    if (isList) {
+      var arr = [];
+      var listIndent = tokens[st.idx].indent;
+      while (st.idx < tokens.length && tokens[st.idx].indent === listIndent &&
+             (tokens[st.idx].text === "-" || startsWithStr(tokens[st.idx].text, "- "))) {
+        var rest = trimStr(tokens[st.idx].text.slice(1));
+        st.idx++;
+        if (!rest) {
+          arr.push(parseYamlBlock(st, listIndent + 1));
+        } else {
+          var kv = splitKeyVal(rest);
+          if (kv) {
+            var obj = {};
+            var k = kv[0], v = kv[1];
             if (v === "" || v === "|" || v === ">") {
-              if (v === "|" || v === ">") {
-                const lines = [];
-                while (idx < tokens.length && tokens[idx].indent > mapIndent) {
-                  lines.push(tokens[idx].text);
-                  idx++;
-                }
-                obj[k] = lines.join(" ");
-              } else {
-                obj[k] = parseBlock(mapIndent + 1);
-              }
+              var sub = parseYamlBlock(st, listIndent + 1);
+              obj[k] = sub != null ? sub : "";
             } else {
               obj[k] = parseYamlScalar(v);
             }
+            if (st.idx < tokens.length && tokens[st.idx].indent > listIndent) {
+              var extra = parseYamlMapFields(st, tokens[st.idx].indent);
+              obj = cloneObj(obj, extra);
+            }
+            arr.push(obj);
+          } else {
+            arr.push(parseYamlScalar(rest));
           }
-          return obj;
         }
-
-        return parseBlock(0);
       }
+      return arr;
+    }
+    return parseYamlMapFields(st, tokens[st.idx].indent);
+  }
 
-      /* =========================================================================
-       * 3. TIMEZONE & TIMESTAMP UTILITIES (Exact AoE / UTC / IANA Conversion)
-       * ========================================================================= */
-      const FIXED_TZ_OFFSETS = {
-        "AOE": -12 * 60,
-        "UTC-12": -12 * 60,
-        "UTC-11": -11 * 60,
-        "UTC-10": -10 * 60,
-        "UTC-9": -9 * 60,
-        "UTC-8": -8 * 60,
-        "PST": -8 * 60,
-        "UTC-7": -7 * 60,
-        "PDT": -7 * 60,
-        "UTC-6": -6 * 60,
-        "CST": -6 * 60,
-        "UTC-5": -5 * 60,
-        "EST": -5 * 60,
-        "UTC-4": -4 * 60,
-        "EDT": -4 * 60,
-        "UTC-3": -3 * 60,
-        "UTC": 0,
-        "UTC+0": 0,
-        "UTC-0": 0,
-        "GMT": 0,
-        "UTC+1": 60,
-        "CET": 60,
-        "UTC+2": 120,
-        "CEST": 120,
-        "UTC+3": 180,
-        "UTC+5:30": 330,
-        "UTC+8": 480,
-        "UTC+9": 540,
-        "JST": 540
-      };
+  function parseYamlMapFields(st, mapIndent) {
+    var tokens = st.tokens;
+    var obj = {};
+    while (st.idx < tokens.length && tokens[st.idx].indent >= mapIndent) {
+      if (tokens[st.idx].indent > mapIndent) { st.idx++; continue; }
+      if (tokens[st.idx].text === "-" || startsWithStr(tokens[st.idx].text, "- ")) break;
+      var kv = splitKeyVal(tokens[st.idx].text);
+      if (!kv) { st.idx++; continue; }
+      var k = kv[0], v = kv[1];
+      st.idx++;
+      if (v === "" || v === "|" || v === ">") {
+        if (v === "|" || v === ">") {
+          var lines = [];
+          while (st.idx < tokens.length && tokens[st.idx].indent > mapIndent) {
+            lines.push(tokens[st.idx].text);
+            st.idx++;
+          }
+          obj[k] = lines.join(" ");
+        } else {
+          if (st.idx < tokens.length) {
+            var nxt = tokens[st.idx];
+            var nxtIsList = nxt.text === "-" || startsWithStr(nxt.text, "- ");
+            if ((nxtIsList && nxt.indent >= mapIndent) || nxt.indent > mapIndent) {
+              var subBlock = parseYamlBlock(st, nxt.indent);
+              obj[k] = subBlock;
+            } else {
+              obj[k] = "";
+            }
+          } else {
+            obj[k] = "";
+          }
+        }
+      } else {
+        obj[k] = parseYamlScalar(v);
+      }
+    }
+    return obj;
+  }
 
-      function resolveTzOffsetMinutes(tzRaw, refUtcMs) {
-        if (!tzRaw) return -12 * 60; // Default AoE
-        const upper = String(tzRaw).trim().toUpperCase();
-        if (Object.prototype.hasOwnProperty.call(FIXED_TZ_OFFSETS, upper)) {
-          return FIXED_TZ_OFFSETS[upper];
-        }
-        const m = upper.match(/^(?:UTC|GMT)([+-])(\d{1,2})(?::?(\d{2}))?$/);
-        if (m) {
-          const sign = m[1] === "-" ? -1 : 1;
-          return sign * (parseInt(m[2], 10) * 60 + parseInt(m[3] || "0", 10));
-        }
-        // Try IANA timezone (e.g. America/Los_Angeles)
-        try {
-          const refDate = new Date(refUtcMs);
-          const parts = new Intl.DateTimeFormat("en-US", {
-            timeZone: String(tzRaw).trim(),
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
-          }).formatToParts(refDate);
-          const map = {};
-          for (const p of parts) map[p.type] = p.value;
-          const hr = Number(map.hour) === 24 ? 0 : Number(map.hour);
-          const asUtc = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), hr, Number(map.minute), Number(map.second));
+  /* =========================================================================
+   * 4. TIMEZONE & TIMESTAMP UTILITIES (Zero Intl Dependency Required)
+   * ========================================================================= */
+  var FIXED_TZ_OFFSETS = {
+    "AOE": -720, "UTC-12": -720, "UTC-11": -660, "UTC-10": -600, "UTC-9": -540,
+    "UTC-8": -480, "PST": -480, "UTC-7": -420, "PDT": -420, "UTC-6": -360, "CST": -360,
+    "UTC-5": -300, "EST": -300, "UTC-4": -240, "EDT": -240, "UTC-3": -180,
+    "UTC": 0, "UTC+0": 0, "UTC-0": 0, "GMT": 0,
+    "UTC+1": 60, "CET": 60, "UTC+2": 120, "CEST": 120, "UTC+3": 180,
+    "UTC+5:30": 330, "UTC+8": 480, "UTC+9": 540, "JST": 540
+  };
+
+  function resolveTzOffsetMinutes(tzRaw, refUtcMs) {
+    if (!tzRaw) return -720;
+    var upper = trimStr(tzRaw).toUpperCase();
+    if (Object.prototype.hasOwnProperty.call(FIXED_TZ_OFFSETS, upper)) {
+      return FIXED_TZ_OFFSETS[upper];
+    }
+    var m = upper.match(/^(?:UTC|GMT)([+-])(\d{1,2})(?::?(\d{2}))?$/);
+    if (m) {
+      var sign = m[1] === "-" ? -1 : 1;
+      return sign * (parseInt(m[2], 10) * 60 + parseInt(m[3] || "0", 10));
+    }
+    try {
+      if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+        var fmt = new Intl.DateTimeFormat("en-US", {
+          timeZone: trimStr(tzRaw), year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        });
+        if (fmt.formatToParts) {
+          var parts = fmt.formatToParts(new Date(refUtcMs));
+          var map = {};
+          for (var i = 0; i < parts.length; i++) map[parts[i].type] = parts[i].value;
+          var hr = Number(map.hour) === 24 ? 0 : Number(map.hour);
+          var asUtc = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), hr, Number(map.minute), Number(map.second));
           return Math.round((asUtc - refUtcMs) / 60000);
-        } catch (_) {
-          return -12 * 60;
         }
       }
+    } catch (_e) {}
+    return -720;
+  }
 
-      function parseDeadlineToMs(dateStr, tzRaw) {
-        if (!dateStr || typeof dateStr !== "string") return null;
-        const clean = dateStr.trim();
-        if (!clean || clean.toUpperCase() === "TBD") return null;
-        const m = clean.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
-        if (!m) {
-          const parsed = Date.parse(clean);
-          return Number.isFinite(parsed) ? parsed : null;
-        }
-        const year = Number(m[1]);
-        const month = Number(m[2]) - 1;
-        const day = Number(m[3]);
-        const hour = m[4] !== undefined ? Number(m[4]) : 23;
-        const min = m[5] !== undefined ? Number(m[5]) : 59;
-        const sec = m[6] !== undefined ? Number(m[6]) : 59;
-        const naiveUtc = Date.UTC(year, month, day, hour, min, sec);
-        const offsetMinutes = resolveTzOffsetMinutes(tzRaw, naiveUtc);
-        return naiveUtc - offsetMinutes * 60 * 1000;
+  function parseDeadlineToMs(dateStr, tzRaw) {
+    if (!dateStr || typeof dateStr !== "string") return null;
+    var clean = trimStr(dateStr);
+    if (!clean || clean.toUpperCase() === "TBD") return null;
+    var m = clean.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (!m) {
+      var parsed = Date.parse(clean);
+      return isNumFinite(parsed) ? parsed : null;
+    }
+    var year = Number(m[1]);
+    var month = Number(m[2]) - 1;
+    var day = Number(m[3]);
+    var hour = m[4] !== undefined && m[4] !== "" ? Number(m[4]) : 23;
+    var min = m[5] !== undefined && m[5] !== "" ? Number(m[5]) : 59;
+    var sec = m[6] !== undefined && m[6] !== "" ? Number(m[6]) : 59;
+    var naiveUtc = Date.UTC(year, month, day, hour, min, sec);
+    var offsetMinutes = resolveTzOffsetMinutes(tzRaw, naiveUtc);
+    return naiveUtc - offsetMinutes * 60 * 1000;
+  }
+
+  function shiftIsoYears(dateStr, addYears) {
+    if (!dateStr || typeof dateStr !== "string") return null;
+    var m = trimStr(dateStr).match(/^(\d{4})(-.*)$/);
+    if (!m) return dateStr;
+    return String(Number(m[1]) + addYears) + m[2];
+  }
+
+  function formatDisplayDate(ms, dateStr, tzRaw, showLocalTz) {
+    if (!isNumFinite(ms)) return "TBD";
+    if (showLocalTz) {
+      var d = new Date(ms);
+      return MONTHS_SHORT[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    }
+    if (dateStr) {
+      var m = trimStr(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) {
+        var mon = MONTHS_SHORT[Number(m[2]) - 1] || m[2];
+        return mon + " " + Number(m[3]) + ", " + m[1];
       }
+    }
+    var u = new Date(ms);
+    return MONTHS_SHORT[u.getUTCMonth()] + " " + u.getUTCDate() + ", " + u.getUTCFullYear();
+  }
 
-      function shiftIsoYears(dateStr, addYears) {
-        if (!dateStr || typeof dateStr !== "string") return null;
-        const m = dateStr.trim().match(/^(\d{4})(-.*)$/);
-        if (!m) return dateStr;
-        return `${Number(m[1]) + addYears}${m[2]}`;
-      }
+  function formatShortMonthDay(dateStr, ms, showLocalTz) {
+    if (showLocalTz && isNumFinite(ms)) {
+      var d = new Date(ms);
+      return MONTHS_SHORT[d.getMonth()] + " " + d.getDate();
+    }
+    if (dateStr) {
+      var m = trimStr(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return MONTHS_SHORT[Number(m[2]) - 1] + " " + Number(m[3]);
+    }
+    return "";
+  }
 
-      function formatDisplayDate(ms, dateStr, tzRaw, showLocalTz) {
-        if (!Number.isFinite(ms)) return "TBD";
-        if (showLocalTz) {
-          const d = new Date(ms);
-          return d.toLocaleString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false
-          });
-        }
-        // Format in the conference's own stated timezone (usually AoE)
-        if (dateStr) {
-          const m = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
-          if (m) {
-            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            const mon = months[Number(m[2]) - 1] || m[2];
-            const day = Number(m[3]);
-            return `${mon} ${day}, ${m[1]}`;
-          }
-        }
-        return new Date(ms).toUTCString().slice(5, 16);
-      }
+  function normalizeTzLabel(tzRaw, showLocalTz) {
+    if (showLocalTz) return "Local";
+    if (!tzRaw) return "AoE";
+    var u = trimStr(tzRaw);
+    if (u.toUpperCase() === "UTC-12" || u.toUpperCase() === "AOE") return "AoE";
+    return u;
+  }
 
-      function formatShortMonthDay(dateStr, ms, showLocalTz) {
-        if (showLocalTz && Number.isFinite(ms)) {
-          return new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        }
-        if (dateStr) {
-          const m = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-          if (m) {
-            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            return `${months[Number(m[2]) - 1]} ${Number(m[3])}`;
-          }
-        }
-        return "";
-      }
+  function formatCountdown(diffMs) {
+    if (diffMs <= 0) return "Closing now";
+    var totalSec = Math.floor(diffMs / 1000);
+    var days = Math.floor(totalSec / 86400);
+    var hours = Math.floor((totalSec % 86400) / 3600);
+    var mins = Math.floor((totalSec % 3600) / 60);
+    var secs = totalSec % 60;
+    return pad2(days) + "d " + pad2(hours) + "h " + pad2(mins) + "m " + pad2(secs) + "s";
+  }
 
-      function normalizeTzLabel(tzRaw, showLocalTz) {
-        if (showLocalTz) return "Local";
-        if (!tzRaw) return "AoE";
-        const u = String(tzRaw).trim();
-        if (u.toUpperCase() === "UTC-12" || u.toUpperCase() === "AOE") return "AoE";
-        return u;
-      }
+  /* =========================================================================
+   * 5. UPSTREAM EXTRACTION & EXTENSION / RELEASE DETECTION
+   * ========================================================================= */
+  function extractFromHfYaml(entries, nowMs) {
+    if (!isArr(entries) || !entries.length) return null;
+    var sorted = [];
+    var i, j;
+    for (i = 0; i < entries.length; i++) {
+      if (entries[i] && entries[i].year) sorted.push(entries[i]);
+    }
+    sorted.sort(function (a, b) { return Number(a.year) - Number(b.year); });
 
-      function formatCountdown(diffMs) {
-        if (diffMs <= 0) return "Closing now";
-        const totalSec = Math.floor(diffMs / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-        const pad = n => String(n).padStart(2, "0");
-        return `${String(days).padStart(2, "0")}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
-      }
+    var candidates = [];
+    for (i = 0; i < sorted.length; i++) {
+      var item = sorted[i];
+      var year = Number(item.year);
+      var defaultTz = item.timezone || "AoE";
+      var absDate = item.abstract_deadline || null;
+      var paperDate = item.deadline || null;
+      var paperTz = defaultTz;
+      var absTz = defaultTz;
+      var prevPaperDate = null;
+      var noteText = String(item.note || "");
+      var extendedFlag = /extend/i.test(noteText);
+      var roundLabel = "";
 
-      /* =========================================================================
-       * 4. UPSTREAM RECORD EXTRACTION & EXTENSION / RELEASE DETECTION
-       * ========================================================================= */
-      function extractFromHfYaml(entries, nowMs) {
-        if (!Array.isArray(entries) || !entries.length) return null;
-        // Sort editions ascending by year
-        const sorted = [...entries].filter(e => e && e.year).sort((a, b) => Number(a.year) - Number(b.year));
-        const candidates = [];
-
-        for (const item of sorted) {
-          const year = Number(item.year);
-          const defaultTz = item.timezone || "AoE";
-          let absDate = item.abstract_deadline || null;
-          let paperDate = item.deadline || null;
-          let paperTz = defaultTz;
-          let absTz = defaultTz;
-          let prevPaperDate = null;
-          let noteText = String(item.note || "");
-          let extendedFlag = /extend/i.test(noteText);
-          let roundLabel = "";
-
-          if (Array.isArray(item.deadlines) && item.deadlines.length > 0) {
-            const isAbsItem = d => d && /abstract|registration|enrollment/i.test(String(d.type || "")) ||
-              (/abstract|paper\s+registration|enrollment/i.test(String(d?.label || "")) && !/reviewer/i.test(String(d?.label || "")));
-            const isNonMainPaper = d => !d || isAbsItem(d) ||
-              /supplementary|supplemental|appendix|video|code|review|rebuttal|response|discussion|notification|decision|camera|workshop|tutorial|demo|doctoral|competition|challenge/i
-                .test(`${d.type || ""} ${d.label || ""}`);
-
-            const abstracts = item.deadlines.filter(isAbsItem);
-            let papers = item.deadlines.filter(d => d && /^paper$/i.test(String(d.type || "").trim()));
-            if (!papers.length) {
-              papers = item.deadlines.filter(d => !isNonMainPaper(d));
-            }
-
-            if (abstracts.length) {
-              const lastAbs = abstracts[abstracts.length - 1];
-              absDate = lastAbs.date || absDate;
-              absTz = lastAbs.timezone || defaultTz;
-            }
-            if (papers.length) {
-              const parsedPapers = papers
-                .map(p => ({
-                  ...p,
-                  ms: parseDeadlineToMs(p.date, p.timezone || defaultTz)
-                }))
-                .filter(p => Number.isFinite(p.ms))
-                .sort((a, b) => a.ms - b.ms);
-
-              if (parsedPapers.length) {
-                const upcoming = parsedPapers.filter(p => p.ms >= nowMs - GRACE_PAST_MS);
-                let chosen = upcoming.length ? upcoming[0] : parsedPapers[parsedPapers.length - 1];
-
-                // If a later upcoming entry is an extension of the same cycle (labeled extended or <= 21 days later without being a distinct round/commitment), pick the extended date
-                if (upcoming.length > 1) {
-                  const nextUp = upcoming[upcoming.length - 1];
-                  const gapDays = (nextUp.ms - chosen.ms) / 86400000;
-                  const nextLabel = String(nextUp.label || "");
-                  if (/extend/i.test(nextLabel) || (gapDays > 0 && gapDays <= 21 && !/cycle|round|commit|stage|short/i.test(nextLabel))) {
-                    prevPaperDate = chosen.date;
-                    chosen = nextUp;
-                    extendedFlag = true;
-                  }
-                }
-
-                paperDate = chosen.date;
-                paperTz = chosen.timezone || defaultTz;
-                if (/extend/i.test(String(chosen.label || ""))) {
-                  extendedFlag = true;
-                }
-                const idxChosen = parsedPapers.indexOf(chosen);
-                if (!prevPaperDate && idxChosen > 0 && extendedFlag) {
-                  prevPaperDate = parsedPapers[idxChosen - 1].date;
-                }
-                if (chosen.label && !/^paper(\s+submission)?(\s*\(extended\))?$/i.test(String(chosen.label).trim())) {
-                  roundLabel = String(chosen.label).replace(/submission|deadline|\(extended\)|extended/gi, "").trim();
-                }
-              }
-            }
-          }
-
-          const paperMs = parseDeadlineToMs(paperDate, paperTz);
-          const placeParts = [item.city, item.country].filter(Boolean).join(", ");
-          const dateLabel = item.date ? String(item.date) : "";
-          const place = [placeParts, dateLabel].filter(Boolean).join(" · ");
-
-          candidates.push({
-            year,
-            link: item.link || null,
-            place: place || null,
-            abstractDeadline: absDate,
-            abstractTz: absTz,
-            deadline: paperDate,
-            timezone: paperTz,
-            deadlineMs: paperMs,
-            previousDeadline: prevPaperDate,
-            extended: extendedFlag,
-            noteTag: roundLabel || null
-          });
-        }
-
-        const upcoming = candidates.filter(c => Number.isFinite(c.deadlineMs) && c.deadlineMs >= nowMs - GRACE_PAST_MS);
-        if (upcoming.length) {
-          upcoming.sort((a, b) => a.deadlineMs - b.deadlineMs);
-          return upcoming[0];
-        }
-        return null;
-      }
-
-      function extractFromCcfYaml(parsed, nowMs) {
-        const root = Array.isArray(parsed) ? parsed[0] : parsed;
-        if (!root || !Array.isArray(root.confs)) return null;
-        const candidates = [];
-
-        for (const conf of root.confs) {
-          if (!conf || !conf.year) continue;
-          const year = Number(conf.year);
-          const tz = conf.timezone || "AoE";
-          const place = [conf.place, conf.date].filter(Boolean).join(" · ");
-          const timeline = Array.isArray(conf.timeline) ? conf.timeline : [];
-
-          const validEntries = timeline
-            .map(t => ({
-              abs: t && t.abstract_deadline && t.abstract_deadline !== "TBD" ? String(t.abstract_deadline) : null,
-              ddl: t && t.deadline && t.deadline !== "TBD" ? String(t.deadline) : null,
-              comment: t && t.comment ? String(t.comment) : "",
-              ms: t && t.deadline ? parseDeadlineToMs(String(t.deadline), tz) : null
-            }))
-            .filter(t => Number.isFinite(t.ms))
-            .sort((a, b) => a.ms - b.ms);
-
-          if (!validEntries.length) continue;
-
-          const upcoming = validEntries.filter(t => t.ms >= nowMs - GRACE_PAST_MS);
-          if (!upcoming.length) continue;
-
-          let chosen = upcoming[0];
-          let extended = /extend/i.test(chosen.comment);
-          let prevDdl = null;
-
-          // If CCFDDL appended an extended timeline entry while original deadline is also still in the future
-          if (upcoming.length > 1) {
-            const latestUp = upcoming[upcoming.length - 1];
-            const gapDays = (latestUp.ms - chosen.ms) / 86400000;
-            if (/extend/i.test(latestUp.comment) || (gapDays > 0 && gapDays <= 21 && !/cycle|round|winter|summer|spring|fall|commit|stage/i.test(latestUp.comment))) {
-              prevDdl = chosen.ddl;
-              chosen = latestUp;
-              extended = true;
-            }
-          }
-
-          const idxChosen = validEntries.indexOf(chosen);
-          if (!prevDdl && idxChosen > 0 && (extended || !/cycle|round|winter|summer|spring|fall|commit|stage/i.test(chosen.comment))) {
-            const gapFromPrev = (chosen.ms - validEntries[idxChosen - 1].ms) / 86400000;
-            if (extended || (gapFromPrev > 0 && gapFromPrev <= 21)) {
-              extended = true;
-              prevDdl = validEntries[idxChosen - 1].ddl;
-            }
-          }
-
-          let noteTag = null;
-          if (chosen.comment && !extended && chosen.comment.length <= 18) {
-            noteTag = chosen.comment;
-          }
-
-          candidates.push({
-            year,
-            link: conf.link || null,
-            place: place || null,
-            abstractDeadline: chosen.abs,
-            abstractTz: tz,
-            deadline: chosen.ddl,
-            timezone: tz,
-            deadlineMs: chosen.ms,
-            previousDeadline: prevDdl,
-            extended,
-            noteTag
-          });
-        }
-
-        if (candidates.length) {
-          candidates.sort((a, b) => a.deadlineMs - b.deadlineMs);
-          return candidates[0];
-        }
-        return null;
-      }
-
-      /* =========================================================================
-       * 5. STATE MANAGEMENT, DYNAMIC ROLL-FORWARD & MERGE ENGINE
-       * ========================================================================= */
-      let liveOverrides = {};
-      try {
-        const saved = localStorage.getItem(CACHE_STORAGE_KEY);
-        if (saved) liveOverrides = JSON.parse(saved) || {};
-      } catch (_) {
-        liveOverrides = {};
-      }
-
-      function saveLiveOverrides() {
-        try {
-          localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(liveOverrides));
-        } catch (_) {}
-      }
-
-      function computeTmlrRecord(nowMs) {
-        const now = new Date(nowMs);
-        const yr = now.getUTCFullYear();
-        const mo = now.getUTCMonth(); // 0 = Jan, 11 = Dec
-        // TMLR pauses new submissions Dec 1 - Jan 1 annually, open continuously Jan 2 - Nov 30
-        if (mo === 11) {
-          const reopenStr = `${yr + 1}-01-02 00:00:00`;
-          const reopenMs = parseDeadlineToMs(reopenStr, "UTC");
-          return {
-            ...VENUE_REGISTRY[0],
-            year: yr + 1,
-            noteTag: "Dec Pause",
-            deadline: reopenStr,
-            timezone: "UTC",
-            deadlineMs: reopenMs,
-            deadlinePrefix: "Reopens:",
-            rollingOpen: false,
-            statusType: "rolling",
-            statusLabel: "↻ REOPENS JAN 2"
-          };
-        }
-        // During Jan-Nov: Continuous rolling open! Next monthly review batch / annual pause Dec 1
-        const nextMonth = mo + 1;
-        const eomDate = new Date(Date.UTC(yr, nextMonth, 0, 23, 59, 59));
-        const isoNextCutoff = eomDate.toISOString().slice(0, 19).replace("T", " ");
-        return {
-          ...VENUE_REGISTRY[0],
-          year: yr,
-          noteTag: "Open Year-Round",
-          deadline: isoNextCutoff,
-          timezone: "UTC",
-          deadlineMs: eomDate.getTime(),
-          deadlinePrefix: "Continuous · Monthly:",
-          rollingOpen: true,
-          statusType: "rolling",
-          statusLabel: "↻ ROLLING OPEN"
-        };
-      }
-
-      function buildDisplayRecords(nowMs) {
-        const records = [];
-
-        for (const base of VENUE_REGISTRY) {
-          if (base.rolling) {
-            records.push(computeTmlrRecord(nowMs));
-            continue;
-          }
-
-          let rec = { ...base };
-
-          // Multi-milestone handling (e.g., ACL ARR Submission -> ACL ARR Commitment)
-          if (Array.isArray(rec.milestones) && rec.milestones.length) {
-            for (const m of rec.milestones) {
-              const mMs = parseDeadlineToMs(m.deadline, m.timezone || rec.timezone);
-              if (Number.isFinite(mMs) && mMs >= nowMs - GRACE_PAST_MS) {
-                rec.abstractDeadline = m.abstractDeadline;
-                rec.deadline = m.deadline;
-                rec.timezone = m.timezone || rec.timezone;
-                rec.noteTag = m.label;
-                break;
-              }
-            }
-          }
-
-          // Merge any live-synced override from Hugging Face / CCFDDL
-          const ov = liveOverrides[rec.key];
-          if (ov && ov.deadline) {
-            const ovMs = parseDeadlineToMs(ov.deadline, ov.timezone || rec.timezone);
-            if (Number.isFinite(ovMs) && ovMs >= nowMs - GRACE_PAST_MS) {
-              rec = {
-                ...rec,
-                year: ov.year || rec.year,
-                link: ov.link || rec.link,
-                place: ov.place || rec.place,
-                abstractDeadline: ov.abstractDeadline !== undefined ? ov.abstractDeadline : rec.abstractDeadline,
-                deadline: ov.deadline,
-                timezone: ov.timezone || rec.timezone,
-                noteTag: ov.noteTag || rec.noteTag,
-                estimated: false,
-                changeType: ov.changeType || null,
-                previousDeadline: ov.previousDeadline || null
-              };
-            }
-          }
-
-          let ddlMs = parseDeadlineToMs(rec.deadline, rec.timezone);
-          const stepYears = rec.cycleYears || 1;
-
-          // Automatic future roll-forward if a deadline has passed and next year CFP isn't out yet
-          while (Number.isFinite(ddlMs) && ddlMs < nowMs - GRACE_PAST_MS) {
-            rec.year = Number(rec.year) + stepYears;
-            rec.deadline = shiftIsoYears(rec.deadline, stepYears);
-            rec.abstractDeadline = rec.abstractDeadline ? shiftIsoYears(rec.abstractDeadline, stepYears) : null;
-            rec.estimated = true;
-            rec.changeType = null;
-            rec.previousDeadline = null;
-            rec.place = `${rec.year} Cycle · CFP Pending`;
-            ddlMs = parseDeadlineToMs(rec.deadline, rec.timezone);
-          }
-
-          rec.deadlineMs = ddlMs;
-          rec.absMs = rec.abstractDeadline ? parseDeadlineToMs(rec.abstractDeadline, rec.timezone) : null;
-
-          // Compute status badge priority: EXTENDED > RELEASED > UPDATED > URGENT (<14d) > CONFIRMED / EST. CFP
-          const diffDays = Number.isFinite(ddlMs) ? (ddlMs - nowMs) / 86400000 : 999;
-          if (rec.changeType === "EXTENDED") {
-            rec.statusType = "extended";
-            rec.statusLabel = "✦ EXTENDED";
-          } else if (rec.changeType === "RELEASED") {
-            rec.statusType = "released";
-            rec.statusLabel = "★ NEW CFP";
-          } else if (rec.changeType === "UPDATED") {
-            rec.statusType = "released";
-            rec.statusLabel = "● UPDATED";
-          } else if (!rec.estimated && diffDays <= 14) {
-            rec.statusType = "urgent";
-            rec.statusLabel = "● CLOSING SOON";
-          } else if (rec.estimated) {
-            rec.statusType = "estimated";
-            rec.statusLabel = "~ EST. CFP";
+      if (isArr(item.deadlines) && item.deadlines.length > 0) {
+        var abstracts = [];
+        var strictPapers = [];
+        var fallbackPapers = [];
+        for (j = 0; j < item.deadlines.length; j++) {
+          var d = item.deadlines[j];
+          if (!d) continue;
+          var dType = String(d.type || "");
+          var dLabel = String(d.label || "");
+          var isAbs = /abstract|registration|enrollment/i.test(dType) ||
+            (/abstract|paper\s+registration|enrollment/i.test(dLabel) && !/reviewer/i.test(dLabel));
+          if (isAbs) {
+            abstracts.push(d);
           } else {
-            rec.statusType = "confirmed";
-            rec.statusLabel = "✓ CONFIRMED";
+            if (/^paper$/i.test(trimStr(dType))) strictPapers.push(d);
+            var isOther = /supplementary|supplemental|appendix|video|code|review|rebuttal|response|discussion|notification|decision|camera|workshop|tutorial|demo|doctoral|competition|challenge/i.test(dType + " " + dLabel);
+            if (!isOther) fallbackPapers.push(d);
           }
-
-          records.push(rec);
         }
-
-        // Sort chronologically: soonest upcoming deadlines first, TMLR rolling anchored thoughtfully
-        records.sort((a, b) => {
-          if (a.rolling && a.rollingOpen && !b.rolling) return -1;
-          if (b.rolling && b.rollingOpen && !a.rolling) return 1;
-          return (a.deadlineMs || Infinity) - (b.deadlineMs || Infinity);
-        });
-
-        return records;
-      }
-
-      function mergeUpstreamCandidate(baseVenue, cand, sourceName) {
-        if (!cand || !cand.deadline || !Number.isFinite(cand.deadlineMs)) return false;
-
-        const existingOv = liveOverrides[baseVenue.key];
-        const refYear = existingOv ? existingOv.year : baseVenue.year;
-        const refDdl = existingOv ? existingOv.deadline : baseVenue.deadline;
-        const refTz = existingOv ? existingOv.timezone : baseVenue.timezone;
-        const refEstimated = existingOv ? false : Boolean(baseVenue.estimated);
-        const refMs = parseDeadlineToMs(refDdl, refTz);
-
-        let changeType = existingOv ? existingOv.changeType || null : null;
-        let previousDeadline = existingOv ? existingOv.previousDeadline || null : null;
-
-        if (cand.extended) {
-          changeType = "EXTENDED";
-          if (cand.previousDeadline) previousDeadline = cand.previousDeadline;
+        var papers = strictPapers.length ? strictPapers : fallbackPapers;
+        if (abstracts.length) {
+          var lastAbs = abstracts[abstracts.length - 1];
+          absDate = lastAbs.date || absDate;
+          absTz = lastAbs.timezone || defaultTz;
         }
-
-        if (Number(cand.year) === Number(refYear)) {
-          if (refEstimated) {
-            // Previously projected/estimated date is now officially released upstream!
-            changeType = cand.extended ? "EXTENDED" : "RELEASED";
-          } else if (Number.isFinite(refMs)) {
-            const deltaHours = (cand.deadlineMs - refMs) / 3600000;
-            // Ignore tiny timezone convention differences (<= 1 hour) unless date changed by > 6h
-            if (deltaHours > 6) {
-              // Check if baseVenue had multiple milestones (like ACL Jan 4 vs Mar 15) so we don't confuse milestone 2 with an extension of milestone 1
-              const isKnownMilestone = Array.isArray(baseVenue.milestones) &&
-                baseVenue.milestones.some(m => Math.abs(parseDeadlineToMs(m.deadline, m.timezone) - cand.deadlineMs) <= 3600000);
-              if (!isKnownMilestone) {
-                changeType = "EXTENDED";
-                previousDeadline = refDdl;
+        if (papers.length) {
+          var parsedPapers = [];
+          for (j = 0; j < papers.length; j++) {
+            var pMs = parseDeadlineToMs(papers[j].date, papers[j].timezone || defaultTz);
+            if (isNumFinite(pMs)) {
+              parsedPapers.push(cloneObj(papers[j], { ms: pMs }));
+            }
+          }
+          parsedPapers.sort(function (a, b) { return a.ms - b.ms; });
+          if (parsedPapers.length) {
+            var upcoming = [];
+            for (j = 0; j < parsedPapers.length; j++) {
+              if (parsedPapers[j].ms >= nowMs - GRACE_PAST_MS) upcoming.push(parsedPapers[j]);
+            }
+            var chosen = upcoming.length ? upcoming[0] : parsedPapers[parsedPapers.length - 1];
+            if (upcoming.length > 1) {
+              var nextUp = upcoming[upcoming.length - 1];
+              var gapDays = (nextUp.ms - chosen.ms) / 86400000;
+              var nextLabel = String(nextUp.label || "");
+              if (/extend/i.test(nextLabel) || (gapDays > 0 && gapDays <= 21 && !/cycle|round|commit|stage|short/i.test(nextLabel))) {
+                prevPaperDate = chosen.date;
+                chosen = nextUp;
+                extendedFlag = true;
               }
-            } else if (deltaHours < -6) {
-              changeType = "UPDATED";
-              previousDeadline = refDdl;
+            }
+            paperDate = chosen.date;
+            paperTz = chosen.timezone || defaultTz;
+            if (/extend/i.test(String(chosen.label || ""))) extendedFlag = true;
+            var idxChosen = -1;
+            for (j = 0; j < parsedPapers.length; j++) { if (parsedPapers[j] === chosen) idxChosen = j; }
+            if (!prevPaperDate && idxChosen > 0 && extendedFlag) {
+              prevPaperDate = parsedPapers[idxChosen - 1].date;
+            }
+            var cLbl = trimStr(chosen.label || "");
+            if (cLbl && !/^paper(\s+submission)?(\s*\(extended\))?$/i.test(cLbl)) {
+              roundLabel = trimStr(cLbl.replace(/submission|deadline|\(extended\)|extended/gi, ""));
             }
           }
-        } else if (Number(cand.year) > Number(refYear)) {
-          changeType = cand.extended ? "EXTENDED" : "RELEASED";
-        }
-
-        const nextOv = {
-          year: cand.year,
-          link: cand.link || baseVenue.link,
-          place: cand.place || baseVenue.place,
-          abstractDeadline: cand.abstractDeadline || null,
-          deadline: cand.deadline,
-          timezone: cand.timezone || "AoE",
-          noteTag: cand.noteTag || baseVenue.noteTag || null,
-          changeType,
-          previousDeadline,
-          source: sourceName,
-          updatedAt: Date.now()
-        };
-
-        const changed = !existingOv ||
-          existingOv.deadline !== nextOv.deadline ||
-          existingOv.year !== nextOv.year ||
-          existingOv.changeType !== nextOv.changeType;
-
-        // Prefer keeping fresher / later official deadline when merging two live feeds for same year
-        if (existingOv && existingOv.year === nextOv.year) {
-          const prevOvMs = parseDeadlineToMs(existingOv.deadline, existingOv.timezone);
-          if (Number.isFinite(prevOvMs) && cand.deadlineMs < prevOvMs && existingOv.changeType === "EXTENDED") {
-            return false;
-          }
-        }
-
-        liveOverrides[baseVenue.key] = nextOv;
-        return changed;
-      }
-
-      /* =========================================================================
-       * 6. BACKGROUND LIVE AUTO-SYNC (Local Proxy -> GitHub Raw -> jsDelivr CDN)
-       * ========================================================================= */
-      let isSyncing = false;
-      let lastSyncTime = null;
-
-      async function fetchTextWithFallback(urls, timeoutMs = 6500) {
-        for (const url of urls) {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-          try {
-            const res = await fetch(url, { signal: ctrl.signal, cache: "no-cache" });
-            clearTimeout(timer);
-            if (res.ok) {
-              const txt = await res.text();
-              if (txt && txt.trim().length > 10) return txt;
-            }
-          } catch (_) {
-            clearTimeout(timer);
-          }
-        }
-        return null;
-      }
-
-      async function syncSingleVenue(venue, nowMs) {
-        let updated = false;
-
-        if (venue.hfSlug) {
-          const hfUrls = [
-            `https://raw.githubusercontent.com/huggingface/ai-deadlines/main/src/data/conferences/${venue.hfSlug}.yml`,
-            `https://cdn.jsdelivr.net/gh/huggingface/ai-deadlines@main/src/data/conferences/${venue.hfSlug}.yml`
-          ];
-          const hfYaml = await fetchTextWithFallback(hfUrls);
-          if (hfYaml) {
-            const parsed = parseSimpleYaml(hfYaml);
-            const cand = extractFromHfYaml(parsed, nowMs);
-            if (mergeUpstreamCandidate(venue, cand, "HF AI-Deadlines")) updated = true;
-          }
-        }
-
-        if (venue.ccfPath) {
-          const ccfUrls = [
-            `https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/${venue.ccfPath}.yml`,
-            `https://cdn.jsdelivr.net/gh/ccfddl/ccf-deadlines@main/conference/${venue.ccfPath}.yml`
-          ];
-          const ccfYaml = await fetchTextWithFallback(ccfUrls);
-          if (ccfYaml) {
-            const parsed = parseSimpleYaml(ccfYaml);
-            const cand = extractFromCcfYaml(parsed, nowMs);
-            if (mergeUpstreamCandidate(venue, cand, "CCFDDL")) updated = true;
-          }
-        }
-
-        return updated;
-      }
-
-      async function runLiveSync() {
-        if (isSyncing) return;
-        isSyncing = true;
-        const dotEl = document.getElementById("liveDot");
-        const statusEl = document.getElementById("syncStatusText");
-        dotEl.classList.add("syncing");
-        statusEl.textContent = "Syncing latest CFP releases & deadline extensions from Hugging Face + CCFDDL...";
-
-        const nowMs = Date.now();
-        let anyUpdated = false;
-        let syncedCount = 0;
-
-        try {
-          // Optional fast path if served via local server.py (/api/deadlines)
-          if (location.protocol.startsWith("http")) {
-            try {
-              const localRes = await fetch("/api/deadlines", { cache: "no-cache" });
-              if (localRes.ok) {
-                const payload = await localRes.json();
-                if (payload && payload.venues && typeof payload.venues === "object") {
-                  for (const venue of VENUE_REGISTRY) {
-                    const entry = payload.venues[venue.key];
-                    if (!entry) continue;
-                    if (entry.hfYaml) {
-                      const cand = extractFromHfYaml(parseSimpleYaml(entry.hfYaml), nowMs);
-                      if (mergeUpstreamCandidate(venue, cand, "HF AI-Deadlines")) anyUpdated = true;
-                      syncedCount++;
-                    }
-                    if (entry.ccfYaml) {
-                      const cand = extractFromCcfYaml(parseSimpleYaml(entry.ccfYaml), nowMs);
-                      if (mergeUpstreamCandidate(venue, cand, "CCFDDL")) anyUpdated = true;
-                      syncedCount++;
-                    }
-                  }
-                }
-              }
-            } catch (_) {
-              // Static hosting / direct file mode: fall through to direct browser CDN sync
-            }
-          }
-
-          // Direct browser parallel batch sync if local API wasn't used
-          if (syncedCount === 0) {
-            const syncTargets = VENUE_REGISTRY.filter(v => !v.rolling && (v.hfSlug || v.ccfPath));
-            const concurrency = 6;
-            for (let i = 0; i < syncTargets.length; i += concurrency) {
-              const batch = syncTargets.slice(i, i + concurrency);
-              const results = await Promise.all(batch.map(async v => {
-                const changed = await syncSingleVenue(v, nowMs);
-                if (liveOverrides[v.key]) syncedCount++;
-                return changed;
-              }));
-              if (results.some(Boolean)) anyUpdated = true;
-            }
-          }
-
-          saveLiveOverrides();
-          lastSyncTime = new Date();
-          if (anyUpdated) {
-            renderLines();
-          }
-          const timeStr = lastSyncTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          const extCount = Object.values(liveOverrides).filter(o => o.changeType === "EXTENDED" || o.changeType === "RELEASED").length;
-          const extNote = extCount > 0 ? ` · ${extCount} live release/extension update(s) active` : "";
-          statusEl.textContent = syncedCount > 0
-            ? `Auto-Sync Live (HF AI-Deadlines + CCFDDL) · Checked ${timeStr}${extNote} · Auto-refreshes every 30m`
-            : `Offline / Curated A* & A Schedule Active · Auto-retries live feed every 30m`;
-        } catch (_) {
-          statusEl.textContent = "Curated A* & A Schedule Active · Will retry live feed automatically";
-        } finally {
-          isSyncing = false;
-          dotEl.classList.remove("syncing");
         }
       }
 
-      /* =========================================================================
-       * 7. RENDERING & BUTTER-SMOOTH 60FPS SCREENSAVER ENGINE
-       * ========================================================================= */
-      const listPrimary = document.getElementById("listPrimary");
-      const listClone = document.getElementById("listClone");
-      const scrollTrack = document.getElementById("scrollTrack");
-      const viewport = document.getElementById("viewport");
-      const clockDisplay = document.getElementById("clockDisplay");
-      const tzBtn = document.getElementById("tzBtn");
-      const speedBtn = document.getElementById("speedBtn");
-      const pauseBtn = document.getElementById("pauseBtn");
-      const syncBtn = document.getElementById("syncBtn");
-      const fsBtn = document.getElementById("fsBtn");
+      var paperMs = parseDeadlineToMs(paperDate, paperTz);
+      var cityCountry = [];
+      if (item.city) cityCountry.push(item.city);
+      if (item.country) cityCountry.push(item.country);
+      var placeArr = [];
+      if (cityCountry.length) placeArr.push(cityCountry.join(", "));
+      if (item.date) placeArr.push(String(item.date));
 
-      let activeFilter = "ALL";
-      let showLocalTz = false;
-      const SPEED_STEPS = [0.5, 1.0, 1.5, 2.0];
-      let speedIdx = 1;
-      const BASE_PX_PER_SEC = 28; // Calm, legible screensaver drift speed
-      let manualPaused = false;
-      let pointerHoveringRow = false;
-      let lastPointerActivityMs = Date.now();
-      const IDLE_SCREENSAVER_MS = 4500;
-
-      let scrollOffsetPx = 0;
-      let singleListHeight = 0;
-      let currentRecords = [];
-
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function filterRecords(records) {
-        if (activeFilter === "ALL") return records;
-        if (activeFilter === "A*") return records.filter(r => r.rank === "A*");
-        if (activeFilter === "ML") return records.filter(r => r.domain === "ML" || r.domain === "AI");
-        return records.filter(r => r.domain === activeFilter);
-      }
-
-      function buildRowHtml(rec, nowMs) {
-        const rankClass = rec.rank === "A*" ? "rank-astar" : "rank-a";
-        const statusClassMap = {
-          extended: "status-extended",
-          released: "status-released",
-          urgent: "status-urgent",
-          rolling: "status-rolling",
-          confirmed: "status-confirmed",
-          estimated: "status-estimated"
-        };
-        const statusClass = statusClassMap[rec.statusType] || "status-confirmed";
-
-        const tierRowClass = rec.rank === "A*" ? "astar-row" : "";
-        const rowModClass = rec.statusType === "extended"
-          ? "extended-row"
-          : (rec.statusType === "urgent" ? "urgent-row" : tierRowClass);
-
-        const tzLabel = normalizeTzLabel(rec.timezone, showLocalTz);
-        let deadlineHtml = "";
-
-        if (rec.rolling) {
-          if (rec.rollingOpen) {
-            deadlineHtml = `<span class="paper-part">Continuous Rolling Submission</span><span class="tz-tag">(OpenReview · Jan–Nov)</span>`;
-          } else {
-            const dStr = formatDisplayDate(rec.deadlineMs, rec.deadline, rec.timezone, showLocalTz);
-            deadlineHtml = `<span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens ${escapeHtml(dStr)}</span>`;
-          }
-        } else {
-          const absShort = (rec.abstractDeadline && Number.isFinite(rec.absMs))
-            ? formatShortMonthDay(rec.abstractDeadline, rec.absMs, showLocalTz)
-            : "";
-          const absHtml = absShort ? `<span class="abs-part">Abs: ${escapeHtml(absShort)} ·</span>` : "";
-
-          let oldHtml = "";
-          if (rec.previousDeadline) {
-            const oldMs = parseDeadlineToMs(rec.previousDeadline, rec.timezone);
-            const oldShort = formatShortMonthDay(rec.previousDeadline, oldMs, showLocalTz);
-            if (oldShort) oldHtml = `<span class="old-date">${escapeHtml(oldShort)}</span>`;
-          }
-
-          const mainDateStr = formatDisplayDate(rec.deadlineMs, rec.deadline, rec.timezone, showLocalTz);
-          const prefix = rec.noteTag ? `${escapeHtml(rec.noteTag)}: ` : "Paper: ";
-          deadlineHtml = `${absHtml}${oldHtml}<span class="paper-part">${prefix}${escapeHtml(mainDateStr)}</span><span class="tz-tag">${escapeHtml(tzLabel)}</span>`;
-        }
-
-        const { cdText, cdClass } = computeCountdownDisplay(rec, nowMs);
-        const yearDisplay = rec.rolling ? "Rolling" : rec.year;
-
-        return `
-          <a class="conf-line ${rowModClass}"
-             href="${escapeHtml(rec.link)}"
-             target="_blank"
-             rel="noopener noreferrer"
-             data-conf-key="${escapeHtml(rec.key)}"
-             title="${escapeHtml(rec.fullName)} — Click to open official conference page">
-            <div>
-              <span class="rank-badge ${rankClass}">${escapeHtml(rec.rank)}</span>
-            </div>
-            <div class="conf-name-cell">
-              <span class="conf-acronym">${escapeHtml(rec.title)}</span>
-              <span class="conf-year">${escapeHtml(yearDisplay)}</span>
-            </div>
-            <div class="conf-meta-cell">
-              <span class="domain-tag domain-${escapeHtml(rec.domain)}">${escapeHtml(rec.domain)}</span>
-              <span class="conf-place">${escapeHtml(rec.place || rec.fullName)}</span>
-            </div>
-            <div class="status-cell">
-              <span class="status-pill ${statusClass}">${escapeHtml(rec.statusLabel)}</span>
-            </div>
-            <div class="deadline-cell">
-              ${deadlineHtml}
-            </div>
-            <div class="countdown-cell ${cdClass}" data-cd-for="${escapeHtml(rec.key)}">
-              ${escapeHtml(cdText)}
-            </div>
-          </a>
-        `;
-      }
-
-      function computeCountdownDisplay(rec, nowMs) {
-        if (rec.rolling && rec.rollingOpen) {
-          return { cdText: "OPEN NOW", cdClass: "cd-rolling" };
-        }
-        const diff = (rec.deadlineMs || 0) - nowMs;
-        const days = diff / 86400000;
-        const text = formatCountdown(diff);
-        if (rec.rolling) return { cdText: text, cdClass: "cd-rolling" };
-        if (rec.estimated) return { cdText: `~${Math.max(1, Math.round(days))}d (est)`, cdClass: "cd-est" };
-        if (days <= 14) return { cdText: text, cdClass: "cd-urgent" };
-        if (days <= 45) return { cdText: text, cdClass: "cd-soon" };
-        return { cdText: text, cdClass: "cd-normal" };
-      }
-
-      function measureLoopHeight() {
-        singleListHeight = listPrimary.offsetHeight;
-        if (singleListHeight > 0) {
-          scrollOffsetPx = ((scrollOffsetPx % singleListHeight) + singleListHeight) % singleListHeight;
-        } else {
-          scrollOffsetPx = 0;
-        }
-      }
-
-      function renderLines() {
-        const nowMs = Date.now();
-        const allRecords = buildDisplayRecords(nowMs);
-        currentRecords = filterRecords(allRecords);
-
-        // Repeat items inside primary list if filtered count is short so viewport is always overflowing smoothly
-        let displayList = [...currentRecords];
-        if (displayList.length > 0) {
-          while (displayList.length < 18) {
-            displayList = displayList.concat(currentRecords);
-          }
-        }
-
-        const html = displayList.map(r => buildRowHtml(r, nowMs)).join("");
-        listPrimary.innerHTML = html;
-        listClone.innerHTML = html;
-
-        measureLoopHeight();
-        updateHeaderClock(nowMs, currentRecords.length);
-      }
-
-      function updateHeaderClock(nowMs, shownCount) {
-        const now = new Date(nowMs);
-        // Current AoE time is UTC-12
-        const aoeDate = new Date(nowMs - 12 * 3600 * 1000);
-        const aoeStr = aoeDate.toLocaleString("en-US", {
-          timeZone: "UTC",
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        });
-        clockDisplay.textContent = `${shownCount} Venues · AoE Now: ${aoeStr}`;
-      }
-
-      function tickCountdowns() {
-        const nowMs = Date.now();
-        // Check if any deadline just crossed the rollover threshold
-        const needsRollover = currentRecords.some(r => !r.rollingOpen && Number.isFinite(r.deadlineMs) && r.deadlineMs < nowMs - GRACE_PAST_MS);
-        if (needsRollover) {
-          renderLines();
-          return;
-        }
-
-        const recMap = new Map(currentRecords.map(r => [r.key, r]));
-        const cdNodes = scrollTrack.querySelectorAll("[data-cd-for]");
-        for (const node of cdNodes) {
-          const rec = recMap.get(node.getAttribute("data-cd-for"));
-          if (!rec) continue;
-          const { cdText, cdClass } = computeCountdownDisplay(rec, nowMs);
-          if (node.textContent !== cdText) node.textContent = cdText;
-          node.className = `countdown-cell ${cdClass}`;
-        }
-
-        updateHeaderClock(nowMs, currentRecords.length);
-
-        // Toggle idle screensaver mode after 4.5s of no pointer/keyboard movement
-        const isIdle = (nowMs - lastPointerActivityMs) > IDLE_SCREENSAVER_MS;
-        document.body.classList.toggle("idle-screensaver", isIdle && !manualPaused);
-      }
-
-      // 60fps requestAnimationFrame continuous upward screensaver loop
-      let lastFrameTime = performance.now();
-      function animateScroll(nowPerf) {
-        const dt = Math.min(0.1, (nowPerf - lastFrameTime) / 1000);
-        lastFrameTime = nowPerf;
-
-        const isIdle = (Date.now() - lastPointerActivityMs) > IDLE_SCREENSAVER_MS;
-        // Hover only pauses while user is actively moving/inspecting; once idle, screensaver glides continuously!
-        const activeHoverPause = pointerHoveringRow && !isIdle;
-
-        if (!manualPaused && !activeHoverPause && singleListHeight > 0) {
-          const speedMult = SPEED_STEPS[speedIdx];
-          scrollOffsetPx += BASE_PX_PER_SEC * speedMult * dt;
-          if (scrollOffsetPx >= singleListHeight) {
-            scrollOffsetPx -= singleListHeight;
-          }
-          scrollTrack.style.transform = `translate3d(0, ${-scrollOffsetPx}px, 0)`;
-        }
-
-        requestAnimationFrame(animateScroll);
-      }
-
-      /* =========================================================================
-       * 8. INTERACTION, WHEEL SCRUBBING & KEYBOARD SHORTCUTS
-       * ========================================================================= */
-      function markActivity() {
-        lastPointerActivityMs = Date.now();
-        document.body.classList.remove("idle-screensaver");
-      }
-
-      window.addEventListener("mousemove", markActivity, { passive: true });
-      window.addEventListener("mousedown", markActivity, { passive: true });
-      window.addEventListener("touchstart", markActivity, { passive: true });
-
-      viewport.addEventListener("mouseenter", () => {
-        pointerHoveringRow = true;
+      candidates.push({
+        year: year,
+        link: item.link || null,
+        place: placeArr.length ? placeArr.join(" · ") : null,
+        abstractDeadline: absDate,
+        abstractTz: absTz,
+        deadline: paperDate,
+        timezone: paperTz,
+        deadlineMs: paperMs,
+        previousDeadline: prevPaperDate,
+        extended: extendedFlag,
+        noteTag: roundLabel || null
       });
-      viewport.addEventListener("mouseleave", () => {
-        pointerHoveringRow = false;
+    }
+
+    var upCands = [];
+    for (i = 0; i < candidates.length; i++) {
+      if (isNumFinite(candidates[i].deadlineMs) && candidates[i].deadlineMs >= nowMs - GRACE_PAST_MS) {
+        upCands.push(candidates[i]);
+      }
+    }
+    if (upCands.length) {
+      upCands.sort(function (a, b) { return a.deadlineMs - b.deadlineMs; });
+      return upCands[0];
+    }
+    return null;
+  }
+
+  function extractFromCcfYaml(parsed, nowMs) {
+    var root = isArr(parsed) ? parsed[0] : parsed;
+    if (!root || !isArr(root.confs)) return null;
+    var candidates = [];
+    var i, j;
+
+    for (i = 0; i < root.confs.length; i++) {
+      var conf = root.confs[i];
+      if (!conf || !conf.year) continue;
+      var year = Number(conf.year);
+      var tz = conf.timezone || "AoE";
+      var pArr = [];
+      if (conf.place) pArr.push(conf.place);
+      if (conf.date) pArr.push(conf.date);
+      var timeline = isArr(conf.timeline) ? conf.timeline : [];
+      var validEntries = [];
+      for (j = 0; j < timeline.length; j++) {
+        var t = timeline[j];
+        if (!t || !t.deadline || t.deadline === "TBD") continue;
+        var tMs = parseDeadlineToMs(String(t.deadline), tz);
+        if (isNumFinite(tMs)) {
+          validEntries.push({
+            abs: (t.abstract_deadline && t.abstract_deadline !== "TBD") ? String(t.abstract_deadline) : null,
+            ddl: String(t.deadline),
+            comment: t.comment ? String(t.comment) : "",
+            ms: tMs
+          });
+        }
+      }
+      validEntries.sort(function (a, b) { return a.ms - b.ms; });
+      if (!validEntries.length) continue;
+
+      var upcoming = [];
+      for (j = 0; j < validEntries.length; j++) {
+        if (validEntries[j].ms >= nowMs - GRACE_PAST_MS) upcoming.push(validEntries[j]);
+      }
+      if (!upcoming.length) continue;
+
+      var chosen = upcoming[0];
+      var extended = /extend/i.test(chosen.comment);
+      var prevDdl = null;
+
+      if (upcoming.length > 1) {
+        var latestUp = upcoming[upcoming.length - 1];
+        var gapDays = (latestUp.ms - chosen.ms) / 86400000;
+        if (/extend/i.test(latestUp.comment) || (gapDays > 0 && gapDays <= 21 && !/cycle|round|winter|summer|spring|fall|commit|stage/i.test(latestUp.comment))) {
+          prevDdl = chosen.ddl;
+          chosen = latestUp;
+          extended = true;
+        }
+      }
+
+      var idxChosen = -1;
+      for (j = 0; j < validEntries.length; j++) { if (validEntries[j] === chosen) idxChosen = j; }
+      if (!prevDdl && idxChosen > 0 && (extended || !/cycle|round|winter|summer|spring|fall|commit|stage/i.test(chosen.comment))) {
+        var gapPrev = (chosen.ms - validEntries[idxChosen - 1].ms) / 86400000;
+        if (extended || (gapPrev > 0 && gapPrev <= 21)) {
+          extended = true;
+          prevDdl = validEntries[idxChosen - 1].ddl;
+        }
+      }
+
+      var noteTag = null;
+      if (chosen.comment && !extended && chosen.comment.length <= 18) noteTag = chosen.comment;
+
+      candidates.push({
+        year: year,
+        link: conf.link || null,
+        place: pArr.length ? pArr.join(" · ") : null,
+        abstractDeadline: chosen.abs,
+        abstractTz: tz,
+        deadline: chosen.ddl,
+        timezone: tz,
+        deadlineMs: chosen.ms,
+        previousDeadline: prevDdl,
+        extended: extended,
+        noteTag: noteTag
       });
+    }
 
-      // Smooth manual mouse-wheel / trackpad scrubbing
-      viewport.addEventListener("wheel", (e) => {
-        markActivity();
-        if (singleListHeight <= 0) return;
-        e.preventDefault();
-        scrollOffsetPx = (((scrollOffsetPx + e.deltaY * 0.65) % singleListHeight) + singleListHeight) % singleListHeight;
-        scrollTrack.style.transform = `translate3d(0, ${-scrollOffsetPx}px, 0)`;
-      }, { passive: false });
+    if (candidates.length) {
+      candidates.sort(function (a, b) { return a.deadlineMs - b.deadlineMs; });
+      return candidates[0];
+    }
+    return null;
+  }
 
-      window.addEventListener("resize", measureLoopHeight);
+  /* =========================================================================
+   * 6. STATE, DYNAMIC ROLL-FORWARD & MERGE ENGINE
+   * ========================================================================= */
+  var liveOverrides = {};
+  try {
+    if (typeof localStorage !== "undefined" && localStorage) {
+      var saved = localStorage.getItem(CACHE_STORAGE_KEY);
+      if (saved) liveOverrides = JSON.parse(saved) || {};
+    }
+  } catch (_e) { liveOverrides = {}; }
 
-      // Filter buttons
-      document.querySelectorAll("[data-filter]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          markActivity();
-          document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeFilter = btn.getAttribute("data-filter");
-          scrollOffsetPx = 0;
-          renderLines();
-          scrollTrack.style.transform = "translate3d(0, 0, 0)";
-        });
+  function saveLiveOverrides() {
+    try {
+      if (typeof localStorage !== "undefined" && localStorage) {
+        localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(liveOverrides));
+      }
+    } catch (_e) {}
+  }
+
+  function computeTmlrRecord(nowMs) {
+    var now = new Date(nowMs);
+    var yr = now.getUTCFullYear();
+    var mo = now.getUTCMonth();
+    if (mo === 11) {
+      var reopenStr = String(yr + 1) + "-01-02 00:00:00";
+      var reopenMs = parseDeadlineToMs(reopenStr, "UTC");
+      return cloneObj(VENUE_REGISTRY[0], {
+        year: yr + 1, noteTag: "Dec Pause", deadline: reopenStr, timezone: "UTC",
+        deadlineMs: reopenMs, rollingOpen: false, statusType: "rolling", statusLabel: "↻ REOPENS JAN 2"
       });
+    }
+    var eomDate = new Date(Date.UTC(yr, mo + 1, 0, 23, 59, 59));
+    var isoCutoff = eomDate.getUTCFullYear() + "-" + pad2(eomDate.getUTCMonth() + 1) + "-" + pad2(eomDate.getUTCDate()) + " 23:59:59";
+    return cloneObj(VENUE_REGISTRY[0], {
+      year: yr, noteTag: "Open Year-Round", deadline: isoCutoff, timezone: "UTC",
+      deadlineMs: eomDate.getTime(), rollingOpen: true, statusType: "rolling", statusLabel: "↻ ROLLING OPEN"
+    });
+  }
 
-      function toggleTimezone() {
-        showLocalTz = !showLocalTz;
-        tzBtn.textContent = showLocalTz ? "TZ: Local" : "TZ: AoE";
+  function buildDisplayRecords(nowMs) {
+    var records = [];
+    var i, j;
+    for (i = 0; i < VENUE_REGISTRY.length; i++) {
+      var base = VENUE_REGISTRY[i];
+      if (base.rolling) {
+        records.push(computeTmlrRecord(nowMs));
+        continue;
+      }
+      var rec = cloneObj(base, null);
+      if (isArr(rec.milestones) && rec.milestones.length) {
+        for (j = 0; j < rec.milestones.length; j++) {
+          var m = rec.milestones[j];
+          var mMs = parseDeadlineToMs(m.deadline, m.timezone || rec.timezone);
+          if (isNumFinite(mMs) && mMs >= nowMs - GRACE_PAST_MS) {
+            rec.abstractDeadline = m.abstractDeadline;
+            rec.deadline = m.deadline;
+            rec.timezone = m.timezone || rec.timezone;
+            rec.noteTag = m.label;
+            break;
+          }
+        }
+      }
+
+      var ov = liveOverrides[rec.key];
+      if (ov && ov.deadline) {
+        var ovMs = parseDeadlineToMs(ov.deadline, ov.timezone || rec.timezone);
+        if (isNumFinite(ovMs) && ovMs >= nowMs - GRACE_PAST_MS) {
+          rec = cloneObj(rec, {
+            year: ov.year || rec.year,
+            link: ov.link || rec.link,
+            place: ov.place || rec.place,
+            abstractDeadline: ov.abstractDeadline !== undefined ? ov.abstractDeadline : rec.abstractDeadline,
+            deadline: ov.deadline,
+            timezone: ov.timezone || rec.timezone,
+            noteTag: ov.noteTag || rec.noteTag,
+            estimated: false,
+            changeType: ov.changeType || null,
+            previousDeadline: ov.previousDeadline || null
+          });
+        }
+      }
+
+      var ddlMs = parseDeadlineToMs(rec.deadline, rec.timezone);
+      var stepYears = rec.cycleYears || 1;
+      while (isNumFinite(ddlMs) && ddlMs < nowMs - GRACE_PAST_MS) {
+        rec.year = Number(rec.year) + stepYears;
+        rec.deadline = shiftIsoYears(rec.deadline, stepYears);
+        rec.abstractDeadline = rec.abstractDeadline ? shiftIsoYears(rec.abstractDeadline, stepYears) : null;
+        rec.estimated = true;
+        rec.changeType = null;
+        rec.previousDeadline = null;
+        rec.place = String(rec.year) + " Cycle · CFP Pending";
+        ddlMs = parseDeadlineToMs(rec.deadline, rec.timezone);
+      }
+
+      rec.deadlineMs = ddlMs;
+      rec.absMs = rec.abstractDeadline ? parseDeadlineToMs(rec.abstractDeadline, rec.timezone) : null;
+
+      var diffDays = isNumFinite(ddlMs) ? (ddlMs - nowMs) / 86400000 : 999;
+      if (rec.changeType === "EXTENDED") {
+        rec.statusType = "extended"; rec.statusLabel = "✦ EXTENDED";
+      } else if (rec.changeType === "RELEASED") {
+        rec.statusType = "released"; rec.statusLabel = "★ NEW CFP";
+      } else if (rec.changeType === "UPDATED") {
+        rec.statusType = "released"; rec.statusLabel = "● UPDATED";
+      } else if (!rec.estimated && diffDays <= 14) {
+        rec.statusType = "urgent"; rec.statusLabel = "● CLOSING SOON";
+      } else if (rec.estimated) {
+        rec.statusType = "estimated"; rec.statusLabel = "~ EST. CFP";
+      } else {
+        rec.statusType = "confirmed"; rec.statusLabel = "✓ CONFIRMED";
+      }
+      records.push(rec);
+    }
+
+    records.sort(function (a, b) {
+      if (a.rolling && a.rollingOpen && !b.rolling) return -1;
+      if (b.rolling && b.rollingOpen && !a.rolling) return 1;
+      var am = isNumFinite(a.deadlineMs) ? a.deadlineMs : 9e15;
+      var bm = isNumFinite(b.deadlineMs) ? b.deadlineMs : 9e15;
+      return am - bm;
+    });
+    return records;
+  }
+
+  function mergeUpstreamCandidate(baseVenue, cand, sourceName) {
+    if (!cand || !cand.deadline || !isNumFinite(cand.deadlineMs)) return false;
+    var existingOv = liveOverrides[baseVenue.key];
+    var refYear = existingOv ? existingOv.year : baseVenue.year;
+    var refDdl = existingOv ? existingOv.deadline : baseVenue.deadline;
+    var refTz = existingOv ? existingOv.timezone : baseVenue.timezone;
+    var refEstimated = existingOv ? false : Boolean(baseVenue.estimated);
+    var refMs = parseDeadlineToMs(refDdl, refTz);
+
+    var changeType = existingOv ? (existingOv.changeType || null) : null;
+    var previousDeadline = existingOv ? (existingOv.previousDeadline || null) : null;
+
+    if (cand.extended) {
+      changeType = "EXTENDED";
+      if (cand.previousDeadline) previousDeadline = cand.previousDeadline;
+    }
+
+    if (Number(cand.year) === Number(refYear)) {
+      if (refEstimated) {
+        changeType = cand.extended ? "EXTENDED" : "RELEASED";
+      } else if (isNumFinite(refMs)) {
+        var deltaHours = (cand.deadlineMs - refMs) / 3600000;
+        if (deltaHours > 6) {
+          var isKnownMs = false;
+          if (isArr(baseVenue.milestones)) {
+            for (var i = 0; i < baseVenue.milestones.length; i++) {
+              var mMs = parseDeadlineToMs(baseVenue.milestones[i].deadline, baseVenue.milestones[i].timezone);
+              if (isNumFinite(mMs) && Math.abs(mMs - cand.deadlineMs) <= 3600000) isKnownMs = true;
+            }
+          }
+          if (!isKnownMs) {
+            changeType = "EXTENDED";
+            previousDeadline = refDdl;
+          }
+        } else if (deltaHours < -6) {
+          changeType = "UPDATED";
+          previousDeadline = refDdl;
+        }
+      }
+    } else if (Number(cand.year) > Number(refYear)) {
+      changeType = cand.extended ? "EXTENDED" : "RELEASED";
+    }
+
+    var nextOv = {
+      year: cand.year,
+      link: cand.link || baseVenue.link,
+      place: cand.place || baseVenue.place,
+      abstractDeadline: cand.abstractDeadline || null,
+      deadline: cand.deadline,
+      timezone: cand.timezone || "AoE",
+      noteTag: cand.noteTag || baseVenue.noteTag || null,
+      changeType: changeType,
+      previousDeadline: previousDeadline,
+      source: sourceName,
+      updatedAt: (new Date()).getTime()
+    };
+
+    var changed = !existingOv ||
+      existingOv.deadline !== nextOv.deadline ||
+      existingOv.year !== nextOv.year ||
+      existingOv.changeType !== nextOv.changeType;
+
+    if (existingOv && existingOv.year === nextOv.year) {
+      var prevOvMs = parseDeadlineToMs(existingOv.deadline, existingOv.timezone);
+      if (isNumFinite(prevOvMs) && cand.deadlineMs < prevOvMs && existingOv.changeType === "EXTENDED") {
+        return false;
+      }
+    }
+    liveOverrides[baseVenue.key] = nextOv;
+    return changed;
+  }
+
+  /* =========================================================================
+   * 7. ROW HTML RENDERER
+   * ========================================================================= */
+  function computeCountdownDisplay(rec, nowMs) {
+    if (rec.rolling && rec.rollingOpen) {
+      return { cdText: "OPEN NOW", cdClass: "cd-rolling" };
+    }
+    var diff = (rec.deadlineMs || 0) - nowMs;
+    var days = diff / 86400000;
+    var text = formatCountdown(diff);
+    if (rec.rolling) return { cdText: text, cdClass: "cd-rolling" };
+    if (rec.estimated) return { cdText: "~" + Math.max(1, Math.round(days)) + "d (est)", cdClass: "cd-est" };
+    if (days <= 14) return { cdText: text, cdClass: "cd-urgent" };
+    if (days <= 45) return { cdText: text, cdClass: "cd-soon" };
+    return { cdText: text, cdClass: "cd-normal" };
+  }
+
+  function buildRowHtml(rec, nowMs, showLocalTz) {
+    var rankClass = rec.rank === "A*" ? "rank-astar" : "rank-a";
+    var statusClassMap = {
+      extended: "status-extended", released: "status-released", urgent: "status-urgent",
+      rolling: "status-rolling", confirmed: "status-confirmed", estimated: "status-estimated"
+    };
+    var statusClass = statusClassMap[rec.statusType] || "status-confirmed";
+    var tierRowClass = rec.rank === "A*" ? "astar-row" : "";
+    var rowModClass = rec.statusType === "extended" ? "extended-row" : (rec.statusType === "urgent" ? "urgent-row" : tierRowClass);
+    var tzLabel = normalizeTzLabel(rec.timezone, showLocalTz);
+    var deadlineHtml = "";
+
+    if (rec.rolling) {
+      if (rec.rollingOpen) {
+        deadlineHtml = '<span class="paper-part">Continuous Rolling Submission</span><span class="tz-tag">OpenReview</span>';
+      } else {
+        var dStr = formatDisplayDate(rec.deadlineMs, rec.deadline, rec.timezone, showLocalTz);
+        deadlineHtml = '<span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens ' + escapeHtml(dStr) + '</span>';
+      }
+    } else {
+      var absShort = (rec.abstractDeadline && isNumFinite(rec.absMs)) ? formatShortMonthDay(rec.abstractDeadline, rec.absMs, showLocalTz) : "";
+      var absHtml = absShort ? '<span class="abs-part">Abs: ' + escapeHtml(absShort) + ' ·</span>' : "";
+      var oldHtml = "";
+      if (rec.previousDeadline) {
+        var oldMs = parseDeadlineToMs(rec.previousDeadline, rec.timezone);
+        var oldShort = formatShortMonthDay(rec.previousDeadline, oldMs, showLocalTz);
+        if (oldShort) oldHtml = '<span class="old-date">' + escapeHtml(oldShort) + '</span>';
+      }
+      var mainDateStr = formatDisplayDate(rec.deadlineMs, rec.deadline, rec.timezone, showLocalTz);
+      var prefix = rec.noteTag ? (escapeHtml(rec.noteTag) + ": ") : "Paper: ";
+      deadlineHtml = absHtml + oldHtml + '<span class="paper-part">' + prefix + escapeHtml(mainDateStr) + '</span><span class="tz-tag">' + escapeHtml(tzLabel) + '</span>';
+    }
+
+    var cdObj = computeCountdownDisplay(rec, nowMs);
+    var yearDisplay = rec.rolling ? "Rolling" : rec.year;
+
+    return '<a class="conf-line ' + rowModClass + '" href="' + escapeHtml(rec.link) + '" target="_blank" rel="noopener noreferrer" data-conf-key="' + escapeHtml(rec.key) + '" title="' + escapeHtml(rec.fullName) + ' — Click to open official conference page">' +
+      '<div><span class="rank-badge ' + rankClass + '">' + escapeHtml(rec.rank) + '</span></div>' +
+      '<div class="conf-name-cell"><span class="conf-acronym">' + escapeHtml(rec.title) + '</span><span class="conf-year">' + escapeHtml(yearDisplay) + '</span></div>' +
+      '<div class="conf-meta-cell"><span class="domain-tag domain-' + escapeHtml(rec.domain) + '">' + escapeHtml(rec.domain) + '</span><span class="conf-place">' + escapeHtml(rec.place || rec.fullName) + '</span></div>' +
+      '<div class="status-cell"><span class="status-pill ' + statusClass + '">' + escapeHtml(rec.statusLabel) + '</span></div>' +
+      '<div class="deadline-cell">' + deadlineHtml + '</div>' +
+      '<div class="countdown-cell ' + cdObj.cdClass + '" data-cd-for="' + escapeHtml(rec.key) + '">' + escapeHtml(cdObj.cdText) + '</div>' +
+    '</a>';
+  }
+
+  // Export hook when running headless build/test outside browser DOM
+  if (typeof document === "undefined") {
+    __BUILD_EXPORT__ = {
+      VENUE_REGISTRY: VENUE_REGISTRY,
+      parseSimpleYaml: parseSimpleYaml,
+      extractFromHfYaml: extractFromHfYaml,
+      extractFromCcfYaml: extractFromCcfYaml,
+      mergeUpstreamCandidate: mergeUpstreamCandidate,
+      buildDisplayRecords: buildDisplayRecords,
+      buildRowHtml: buildRowHtml,
+      liveOverrides: liveOverrides
+    };
+    return;
+  }
+
+  /* =========================================================================
+   * 8. BROWSER DOM BINDING, XHR LIVE AUTO-SYNC & 60FPS SCREENSAVER LOOP
+   * ========================================================================= */
+  if (document.body.className.indexOf("js-ready") === -1) {
+    document.body.className = trimStr(document.body.className + " js-ready");
+  }
+
+  var listPrimary = document.getElementById("listPrimary");
+  var listClone = document.getElementById("listClone");
+  var scrollTrack = document.getElementById("scrollTrack");
+  var viewport = document.getElementById("viewport");
+  var clockDisplay = document.getElementById("clockDisplay");
+  var tzBtn = document.getElementById("tzBtn");
+  var speedBtn = document.getElementById("speedBtn");
+  var pauseBtn = document.getElementById("pauseBtn");
+  var syncBtn = document.getElementById("syncBtn");
+  var fsBtn = document.getElementById("fsBtn");
+  var liveDot = document.getElementById("liveDot");
+  var syncStatusText = document.getElementById("syncStatusText");
+
+  var activeFilter = "ALL";
+  var showLocalTz = false;
+  var SPEED_STEPS = [0.5, 1.0, 1.5, 2.0];
+  var speedIdx = 1;
+  var BASE_PX_PER_SEC = 28;
+  var manualPaused = false;
+  var pointerHoveringRow = false;
+  var lastPointerActivityMs = (new Date()).getTime();
+  var IDLE_SCREENSAVER_MS = 4500;
+  var scrollOffsetPx = 0;
+  var singleListHeight = 0;
+  var currentRecords = [];
+  var isSyncing = false;
+
+  function filterRecords(records) {
+    if (activeFilter === "ALL") return records;
+    var out = [];
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      if (activeFilter === "A*" && r.rank === "A*") out.push(r);
+      else if (activeFilter === "ML" && (r.domain === "ML" || r.domain === "AI")) out.push(r);
+      else if (r.domain === activeFilter) out.push(r);
+    }
+    return out;
+  }
+
+  function measureLoopHeight() {
+    singleListHeight = listPrimary ? listPrimary.offsetHeight : 0;
+    if (singleListHeight > 0) {
+      scrollOffsetPx = ((scrollOffsetPx % singleListHeight) + singleListHeight) % singleListHeight;
+    } else {
+      scrollOffsetPx = 0;
+    }
+  }
+
+  function updateHeaderClock(nowMs, shownCount) {
+    var aoeDate = new Date(nowMs - 12 * 3600 * 1000);
+    var aoeStr = MONTHS_SHORT[aoeDate.getUTCMonth()] + " " + aoeDate.getUTCDate() + ", " + pad2(aoeDate.getUTCHours()) + ":" + pad2(aoeDate.getUTCMinutes());
+    if (clockDisplay) {
+      clockDisplay.textContent = String(shownCount) + " Venues · AoE Now: " + aoeStr;
+    }
+  }
+
+  function renderLines() {
+    var nowMs = (new Date()).getTime();
+    var allRecords = buildDisplayRecords(nowMs);
+    currentRecords = filterRecords(allRecords);
+    var displayList = currentRecords.slice(0);
+    if (displayList.length > 0) {
+      while (displayList.length < 18) {
+        displayList = displayList.concat(currentRecords);
+      }
+    }
+    var chunks = [];
+    for (var i = 0; i < displayList.length; i++) {
+      chunks.push(buildRowHtml(displayList[i], nowMs, showLocalTz));
+    }
+    var html = chunks.join("\n");
+    if (listPrimary) listPrimary.innerHTML = html;
+    if (listClone) listClone.innerHTML = html;
+    measureLoopHeight();
+    updateHeaderClock(nowMs, currentRecords.length);
+  }
+
+  function setBodyIdle(idle) {
+    var cls = document.body.className;
+    var has = cls.indexOf("idle-screensaver") !== -1;
+    if (idle && !has) document.body.className = trimStr(cls + " idle-screensaver");
+    else if (!idle && has) document.body.className = trimStr(cls.replace(/\bidle-screensaver\b/g, ""));
+  }
+
+  function tickCountdowns() {
+    var nowMs = (new Date()).getTime();
+    var i;
+    for (i = 0; i < currentRecords.length; i++) {
+      var r = currentRecords[i];
+      if (!r.rollingOpen && isNumFinite(r.deadlineMs) && r.deadlineMs < nowMs - GRACE_PAST_MS) {
         renderLines();
+        return;
       }
+    }
+    var recMap = {};
+    for (i = 0; i < currentRecords.length; i++) recMap[currentRecords[i].key] = currentRecords[i];
+    var cdNodes = scrollTrack ? scrollTrack.querySelectorAll("[data-cd-for]") : [];
+    for (i = 0; i < cdNodes.length; i++) {
+      var node = cdNodes[i];
+      var rec = recMap[node.getAttribute("data-cd-for")];
+      if (!rec) continue;
+      var cdObj = computeCountdownDisplay(rec, nowMs);
+      if (node.textContent !== cdObj.cdText) node.textContent = cdObj.cdText;
+      node.className = "countdown-cell " + cdObj.cdClass;
+    }
+    updateHeaderClock(nowMs, currentRecords.length);
+    var isIdle = (nowMs - lastPointerActivityMs) > IDLE_SCREENSAVER_MS;
+    setBodyIdle(isIdle && !manualPaused);
+  }
 
-      function togglePause() {
-        manualPaused = !manualPaused;
-        pauseBtn.textContent = manualPaused ? "Resume" : "Pause";
-        pauseBtn.classList.toggle("paused", manualPaused);
-      }
-
-      function cycleSpeed() {
-        speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
-        speedBtn.textContent = `${SPEED_STEPS[speedIdx].toFixed(1)}×`;
-      }
-
-      function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
+  /* Universal XHR fetcher (works on every browser & Smart TV without fetch/AbortController) */
+  function xhrFetchFirst(urls, idx, timeoutMs, doneCb) {
+    if (idx >= urls.length) { doneCb(null); return; }
+    try {
+      var xhr = new XMLHttpRequest();
+      var finished = false;
+      xhr.open("GET", urls[idx], true);
+      xhr.timeout = timeoutMs;
+      var timer = setTimeout(function () {
+        if (finished) return;
+        finished = true;
+        try { xhr.abort(); } catch (_e) {}
+        xhrFetchFirst(urls, idx + 1, timeoutMs, doneCb);
+      }, timeoutMs + 200);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4 || finished) return;
+        finished = true;
+        clearTimeout(timer);
+        if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText && trimStr(xhr.responseText).length > 10) {
+          doneCb(xhr.responseText);
         } else {
-          document.exitFullscreen?.().catch(() => {});
+          xhrFetchFirst(urls, idx + 1, timeoutMs, doneCb);
         }
+      };
+      xhr.ontimeout = function () {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        xhrFetchFirst(urls, idx + 1, timeoutMs, doneCb);
+      };
+      xhr.onerror = function () {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        xhrFetchFirst(urls, idx + 1, timeoutMs, doneCb);
+      };
+      xhr.send(null);
+    } catch (_err) {
+      xhrFetchFirst(urls, idx + 1, timeoutMs, doneCb);
+    }
+  }
+
+  function syncVenueAt(targets, index, nowMs, stats, allDoneCb) {
+    if (index >= targets.length) { allDoneCb(); return; }
+    var v = targets[index];
+    var stepHf = function (nextStep) {
+      if (!v.hfSlug) { nextStep(); return; }
+      xhrFetchFirst([
+        "https://raw.githubusercontent.com/huggingface/ai-deadlines/main/src/data/conferences/" + v.hfSlug + ".yml",
+        "https://cdn.jsdelivr.net/gh/huggingface/ai-deadlines@main/src/data/conferences/" + v.hfSlug + ".yml"
+      ], 0, 6000, function (txt) {
+        if (txt) {
+          var cand = extractFromHfYaml(parseSimpleYaml(txt), nowMs);
+          if (mergeUpstreamCandidate(v, cand, "HF AI-Deadlines")) stats.anyUpdated = true;
+          stats.syncedCount++;
+        }
+        nextStep();
+      });
+    };
+    var stepCcf = function (nextStep) {
+      if (!v.ccfPath) { nextStep(); return; }
+      xhrFetchFirst([
+        "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/" + v.ccfPath + ".yml",
+        "https://cdn.jsdelivr.net/gh/ccfddl/ccf-deadlines@main/conference/" + v.ccfPath + ".yml"
+      ], 0, 6000, function (txt) {
+        if (txt) {
+          var cand = extractFromCcfYaml(parseSimpleYaml(txt), nowMs);
+          if (mergeUpstreamCandidate(v, cand, "CCFDDL")) stats.anyUpdated = true;
+          stats.syncedCount++;
+        }
+        nextStep();
+      });
+    };
+    stepHf(function () {
+      stepCcf(function () {
+        syncVenueAt(targets, index + 1, nowMs, stats, allDoneCb);
+      });
+    });
+  }
+
+  function finishSyncUi(stats) {
+    saveLiveOverrides();
+    if (stats.anyUpdated) renderLines();
+    var now = new Date();
+    var tStr = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+    var extCount = 0;
+    for (var k in liveOverrides) {
+      if (Object.prototype.hasOwnProperty.call(liveOverrides, k)) {
+        var ct = liveOverrides[k] && liveOverrides[k].changeType;
+        if (ct === "EXTENDED" || ct === "RELEASED") extCount++;
       }
+    }
+    var extNote = extCount > 0 ? (" · " + extCount + " live release/extension update(s) active") : "";
+    if (syncStatusText) {
+      syncStatusText.textContent = stats.syncedCount > 0
+        ? ("Auto-Sync Live (HF AI-Deadlines + CCFDDL) · Checked " + tStr + extNote + " · Auto-refreshes every 30m")
+        : "Curated A* & A Schedule Active · Auto-checks live feeds every 30m";
+    }
+    isSyncing = false;
+    if (liveDot) liveDot.className = "live-dot";
+  }
 
-      tzBtn.addEventListener("click", () => { markActivity(); toggleTimezone(); });
-      pauseBtn.addEventListener("click", () => { markActivity(); togglePause(); });
-      speedBtn.addEventListener("click", () => { markActivity(); cycleSpeed(); });
-      syncBtn.addEventListener("click", () => { markActivity(); runLiveSync(); });
-      fsBtn.addEventListener("click", () => { markActivity(); toggleFullscreen(); });
+  function runLiveSync() {
+    if (isSyncing) return;
+    isSyncing = true;
+    if (liveDot) liveDot.className = "live-dot syncing";
+    if (syncStatusText) syncStatusText.textContent = "Syncing latest CFP releases & deadline extensions from Hugging Face + CCFDDL...";
+    var nowMs = (new Date()).getTime();
+    var stats = { anyUpdated: false, syncedCount: 0 };
 
-      document.addEventListener("fullscreenchange", () => {
-        fsBtn.textContent = document.fullscreenElement ? "Exit FS" : "Fullscreen";
-        measureLoopHeight();
-      });
+    var startDirectSync = function () {
+      var targets = [];
+      for (var i = 0; i < VENUE_REGISTRY.length; i++) {
+        var v = VENUE_REGISTRY[i];
+        if (!v.rolling && (v.hfSlug || v.ccfPath)) targets.push(v);
+      }
+      // Run 4 parallel worker lanes for fast sync
+      var lanes = 4;
+      var completedLanes = 0;
+      var chunkLen = Math.ceil(targets.length / lanes);
+      for (var w = 0; w < lanes; w++) {
+        var slice = targets.slice(w * chunkLen, (w + 1) * chunkLen);
+        syncVenueAt(slice, 0, nowMs, stats, function () {
+          completedLanes++;
+          if (completedLanes === lanes) finishSyncUi(stats);
+        });
+      }
+    };
 
-      window.addEventListener("keydown", (e) => {
-        if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-        markActivity();
-        if (e.code === "Space") {
-          e.preventDefault();
-          togglePause();
-        } else if (e.key === "t" || e.key === "T") {
-          toggleTimezone();
-        } else if (e.key === "r" || e.key === "R") {
-          runLiveSync();
-        } else if (e.key === "f" || e.key === "F") {
-          toggleFullscreen();
-        } else if (e.code === "ArrowDown" && singleListHeight > 0) {
-          scrollOffsetPx = (scrollOffsetPx + 52) % singleListHeight;
-          scrollTrack.style.transform = `translate3d(0, ${-scrollOffsetPx}px, 0)`;
-        } else if (e.code === "ArrowUp" && singleListHeight > 0) {
-          scrollOffsetPx = (scrollOffsetPx - 52 + singleListHeight) % singleListHeight;
-          scrollTrack.style.transform = `translate3d(0, ${-scrollOffsetPx}px, 0)`;
-        }
-      });
-
-      /* =========================================================================
-       * 9. SCREEN WAKE LOCK (Keeps Smart TVs, tablets & monitors awake) + BOOTSTRAP
-       * ========================================================================= */
-      let wakeLockSentinel = null;
-      async function requestScreenWakeLock() {
-        if ("wakeLock" in navigator && document.visibilityState === "visible") {
+    if (typeof location !== "undefined" && startsWithStr(location.protocol, "http") && location.hostname.indexOf("github.io") === -1) {
+      xhrFetchFirst(["/api/deadlines"], 0, 2500, function (jsonTxt) {
+        if (jsonTxt) {
           try {
-            wakeLockSentinel = await navigator.wakeLock.request("screen");
-          } catch (_) {
-            // Silently ignore if browser/TV requires user gesture or lacks permission
-          }
+            var payload = JSON.parse(jsonTxt);
+            if (payload && payload.venues) {
+              for (var i = 0; i < VENUE_REGISTRY.length; i++) {
+                var venue = VENUE_REGISTRY[i];
+                var entry = payload.venues[venue.key];
+                if (!entry) continue;
+                if (entry.hfYaml) {
+                  if (mergeUpstreamCandidate(venue, extractFromHfYaml(parseSimpleYaml(entry.hfYaml), nowMs), "HF AI-Deadlines")) stats.anyUpdated = true;
+                  stats.syncedCount++;
+                }
+                if (entry.ccfYaml) {
+                  if (mergeUpstreamCandidate(venue, extractFromCcfYaml(parseSimpleYaml(entry.ccfYaml), nowMs), "CCFDDL")) stats.anyUpdated = true;
+                  stats.syncedCount++;
+                }
+              }
+            }
+          } catch (_e) {}
         }
-      }
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible" && !wakeLockSentinel) {
-          requestScreenWakeLock();
-        }
+        if (stats.syncedCount > 0) finishSyncUi(stats);
+        else startDirectSync();
       });
-      window.addEventListener("click", () => {
-        if (!wakeLockSentinel) requestScreenWakeLock();
-      }, { once: true });
+    } else {
+      startDirectSync();
+    }
+  }
 
+  /* Smooth 60fps animation loop with requestAnimationFrame + setTimeout fallback */
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function (cb) { return setTimeout(function () { cb((new Date()).getTime()); }, 16); };
+  var lastFrameMs = (new Date()).getTime();
+
+  function animateScroll() {
+    var nowMs = (new Date()).getTime();
+    var dt = Math.min(0.1, Math.max(0, (nowMs - lastFrameMs) / 1000));
+    lastFrameMs = nowMs;
+    var isIdle = (nowMs - lastPointerActivityMs) > IDLE_SCREENSAVER_MS;
+    var activeHoverPause = pointerHoveringRow && !isIdle;
+
+    if (!manualPaused && !activeHoverPause && singleListHeight > 0 && scrollTrack) {
+      scrollOffsetPx += BASE_PX_PER_SEC * SPEED_STEPS[speedIdx] * dt;
+      if (scrollOffsetPx >= singleListHeight) scrollOffsetPx -= singleListHeight;
+      scrollTrack.style.webkitTransform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+      scrollTrack.style.transform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+    }
+    raf(animateScroll);
+  }
+
+  function markActivity() {
+    lastPointerActivityMs = (new Date()).getTime();
+    setBodyIdle(false);
+  }
+
+  window.addEventListener("mousemove", markActivity, false);
+  window.addEventListener("mousedown", markActivity, false);
+  window.addEventListener("touchstart", markActivity, false);
+
+  if (viewport) {
+    viewport.addEventListener("mouseenter", function () { pointerHoveringRow = true; }, false);
+    viewport.addEventListener("mouseleave", function () { pointerHoveringRow = false; }, false);
+    viewport.addEventListener("wheel", function (e) {
+      markActivity();
+      if (singleListHeight <= 0 || !scrollTrack) return;
+      if (e.preventDefault) e.preventDefault();
+      var dy = e.deltaY || 0;
+      scrollOffsetPx = (((scrollOffsetPx + dy * 0.65) % singleListHeight) + singleListHeight) % singleListHeight;
+      scrollTrack.style.webkitTransform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+      scrollTrack.style.transform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+    }, false);
+  }
+
+  window.addEventListener("resize", measureLoopHeight, false);
+
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  function bindFilterBtn(btn) {
+    btn.addEventListener("click", function () {
+      markActivity();
+      for (var j = 0; j < filterBtns.length; j++) {
+        filterBtns[j].className = filterBtns[j].className.replace(/\bactive\b/g, "");
+      }
+      btn.className = trimStr(btn.className + " active");
+      activeFilter = btn.getAttribute("data-filter");
+      scrollOffsetPx = 0;
       renderLines();
-      requestAnimationFrame(animateScroll);
-      setInterval(tickCountdowns, 1000);
-      requestScreenWakeLock();
+      if (scrollTrack) {
+        scrollTrack.style.webkitTransform = "translate3d(0, 0, 0)";
+        scrollTrack.style.transform = "translate3d(0, 0, 0)";
+      }
+    }, false);
+  }
+  for (var bIdx = 0; bIdx < filterBtns.length; bIdx++) bindFilterBtn(filterBtns[bIdx]);
 
-      // Run initial non-blocking live sync immediately, then repeat every 30 minutes
+  function toggleTimezone() {
+    showLocalTz = !showLocalTz;
+    if (tzBtn) tzBtn.textContent = showLocalTz ? "TZ: Local" : "TZ: AoE";
+    renderLines();
+  }
+  function togglePause() {
+    manualPaused = !manualPaused;
+    if (pauseBtn) {
+      pauseBtn.textContent = manualPaused ? "Resume" : "Pause";
+      pauseBtn.className = manualPaused ? "btn-action paused" : "btn-action";
+    }
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
+    if (speedBtn) speedBtn.textContent = SPEED_STEPS[speedIdx].toFixed(1) + "x";
+  }
+  function getFsElem() {
+    return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
+  }
+  function toggleFullscreen() {
+    var docEl = document.documentElement;
+    if (!getFsElem()) {
+      var req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
+      if (req) { try { req.call(docEl); } catch (_e) {} }
+    } else {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      if (ex) { try { ex.call(document); } catch (_e) {} }
+    }
+  }
+
+  if (tzBtn) tzBtn.addEventListener("click", function () { markActivity(); toggleTimezone(); }, false);
+  if (pauseBtn) pauseBtn.addEventListener("click", function () { markActivity(); togglePause(); }, false);
+  if (speedBtn) speedBtn.addEventListener("click", function () { markActivity(); cycleSpeed(); }, false);
+  if (syncBtn) syncBtn.addEventListener("click", function () { markActivity(); runLiveSync(); }, false);
+  if (fsBtn) fsBtn.addEventListener("click", function () { markActivity(); toggleFullscreen(); }, false);
+
+  document.addEventListener("fullscreenchange", function () {
+    if (fsBtn) fsBtn.textContent = getFsElem() ? "Exit FS" : "Fullscreen";
+    measureLoopHeight();
+  }, false);
+
+  window.addEventListener("keydown", function (e) {
+    var tgt = e.target || e.srcElement;
+    if (tgt && /INPUT|TEXTAREA/.test(tgt.tagName)) return;
+    markActivity();
+    var key = e.key || "";
+    var code = e.keyCode || 0;
+    if (key === " " || code === 32) {
+      if (e.preventDefault) e.preventDefault();
+      togglePause();
+    } else if (key === "t" || key === "T" || code === 84) {
+      toggleTimezone();
+    } else if (key === "r" || key === "R" || code === 82) {
       runLiveSync();
-      setInterval(runLiveSync, AUTO_SYNC_INTERVAL_MS);
-    })();
+    } else if (key === "f" || key === "F" || code === 70) {
+      toggleFullscreen();
+    } else if ((key === "ArrowDown" || code === 40) && singleListHeight > 0 && scrollTrack) {
+      scrollOffsetPx = (scrollOffsetPx + 52) % singleListHeight;
+      scrollTrack.style.webkitTransform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+      scrollTrack.style.transform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+    } else if ((key === "ArrowUp" || code === 38) && singleListHeight > 0 && scrollTrack) {
+      scrollOffsetPx = (scrollOffsetPx - 52 + singleListHeight) % singleListHeight;
+      scrollTrack.style.webkitTransform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+      scrollTrack.style.transform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
+    }
+  }, false);
+
+  /* Screen Wake Lock for Smart TVs & wall monitors */
+  function requestScreenWakeLock() {
+    try {
+      if (typeof navigator !== "undefined" && navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request("screen");
+      }
+    } catch (_e) {}
+  }
+
+  try {
+    renderLines();
+    raf(animateScroll);
+    setInterval(tickCountdowns, 1000);
+    requestScreenWakeLock();
+    runLiveSync();
+    setInterval(runLiveSync, AUTO_SYNC_INTERVAL_MS);
+  } catch (bootErr) {
+    if (syncStatusText) syncStatusText.textContent = "Schedule active (" + String(bootErr) + ")";
+  }
+})();
   </script>
 </body>
 </html>
