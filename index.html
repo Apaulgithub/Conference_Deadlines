@@ -3,34 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Conference Deadlines · A* &amp; A Screensaver</title>
+  <title>AI Conference Deadlines &middot; A* &amp; A Screensaver</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
       --bg-white: #ffffff;
-      --bg-surface: rgba(255, 255, 255, 0.88);
-      --bg-chip-bar: #f4f7f9;
+      --bg-surface: rgba(255, 255, 255, 0.93);
+      --bg-chip-bar: #f3f7f9;
       --row-hover: #ffffff;
-      --border-subtle: rgba(15, 23, 42, 0.075);
-      --border-strong: rgba(15, 23, 42, 0.15);
+      --border-subtle: rgba(15, 23, 42, 0.085);
+      --border-strong: rgba(15, 23, 42, 0.16);
       --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --text-secondary: #334155;
       --text-muted: #64748b;
 
-      /* Daylight-optimized high-contrast refreshing accents */
       --accent-teal: #0d9488;
       --accent-sky: #0284c7;
 
       --gold: #b45309;
-      --gold-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      --gold-border: #fcd34d;
+      --gold-bg: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+      --gold-border: #f59e0b;
 
       --cyan: #0369a1;
-      --cyan-bg: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      --cyan-border: #7dd3fc;
+      --cyan-bg: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%);
+      --cyan-border: #38bdf8;
 
       --emerald: #047857;
       --emerald-bg: #ecfdf5;
@@ -46,9 +45,25 @@
 
       --amber: #d97706;
 
+      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Fira Code', 'SFMono-Regular', Consolas, ui-monospace, monospace;
-      --grid-cols: 64px minmax(150px, 1.15fr) minmax(180px, 1.35fr) 142px minmax(255px, 1.85fr) 158px;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+      --grid-cols: 68px minmax(280px, 1.45fr) minmax(205px, 1.15fr) 168px minmax(310px, 1.65fr) 215px;
+    }
+
+    /* Hall-Room TV Scale by Default (18px root = bold across-the-room legibility) */
+    html {
+      font-size: 18px;
+    }
+    html.size-xl {
+      font-size: 21.5px;
+    }
+    html.size-desk {
+      font-size: 14.5px;
+    }
+    @media (min-width: 2200px) {
+      html { font-size: 24px; }
+      html.size-xl { font-size: 28px; }
     }
 
     * {
@@ -74,10 +89,10 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 58% 42% at 10% 8%, rgba(20, 184, 166, 0.07), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 92% 12%, rgba(14, 165, 233, 0.065), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 85% 92%, rgba(251, 191, 36, 0.06), transparent 72%),
-        radial-gradient(ellipse 48% 40% at 15% 90%, rgba(139, 92, 246, 0.045), transparent 72%);
+        radial-gradient(ellipse 58% 42% at 10% 8%, rgba(20, 184, 166, 0.075), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 92% 12%, rgba(14, 165, 233, 0.07), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 85% 92%, rgba(251, 191, 36, 0.065), transparent 72%),
+        radial-gradient(ellipse 48% 40% at 15% 90%, rgba(139, 92, 246, 0.048), transparent 72%);
       pointer-events: none;
       z-index: 0;
     }
@@ -87,9 +102,9 @@
       position: fixed;
       inset: 0;
       background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-      background-size: 24px 24px;
-      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse 82% 78% at 50% 50%, #000 32%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 78% at 50% 50%, #000 32%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -103,11 +118,11 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      width: 100vw;
+      width: 97vw;
+      max-width: 1880px;
       height: 100vh;
-      max-width: 1560px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 20px;
     }
 
     /* Top Refreshing Header Bar */
@@ -115,8 +130,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 16px 4px 14px;
+      gap: 14px;
+      padding: 14px 4px 12px;
       border-bottom: 1px solid var(--border-subtle);
       transition: opacity 0.6s ease;
       flex-shrink: 0;
@@ -124,7 +139,7 @@
 
     body.idle-screensaver .hud-controls,
     body.idle-screensaver .footer-hints {
-      opacity: 0.28;
+      opacity: 0.26;
     }
 
     .brand {
@@ -135,18 +150,18 @@
     }
 
     .live-dot {
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
       animation: pulseDot 2.4s infinite ease-in-out;
       flex-shrink: 0;
     }
 
     .live-dot.syncing {
       background: var(--accent-sky);
-      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.18);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
       animation: pulseFast 0.8s infinite ease-in-out;
     }
 
@@ -161,23 +176,26 @@
     }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.015em;
-      background: linear-gradient(135deg, #0f172a 20%, #0d9488 100%);
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      background: linear-gradient(135deg, #0f172a 18%, #0d9488 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
       white-space: nowrap;
     }
 
     .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f766e;
       font-family: var(--font-mono);
-      background: rgba(13, 148, 136, 0.075);
-      border: 1px solid rgba(13, 148, 136, 0.18);
-      padding: 3px 9px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 4px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -185,7 +203,7 @@
     .hud-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       transition: opacity 0.6s ease;
     }
@@ -206,9 +224,9 @@
       border: none;
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -217,14 +235,13 @@
 
     .btn-chip:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
     }
 
     .btn-chip.active {
       color: #ffffff;
       background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
-      font-weight: 700;
     }
 
     .btn-action {
@@ -233,21 +250,20 @@
       border: 1px solid var(--border-strong);
       color: var(--text-secondary);
       font-family: var(--font-mono);
-      font-size: 0.73rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
       transition: all 0.18s ease;
       white-space: nowrap;
     }
 
     .btn-action:hover {
       color: var(--accent-teal);
-      border-color: rgba(13, 148, 136, 0.4);
+      border-color: rgba(13, 148, 136, 0.45);
       background: #f0fdfa;
-      transform: translateY(-1px);
     }
 
     .btn-action.paused {
@@ -261,10 +277,10 @@
       display: grid;
       grid-template-columns: var(--grid-cols);
       align-items: center;
-      gap: 16px;
-      padding: 11px 20px 9px;
+      gap: 18px;
+      padding: 10px 22px 9px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -285,50 +301,51 @@
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.88) 5%,
-        #000 11%,
-        #000 89%,
-        rgba(0, 0, 0, 0.88) 95%,
+        rgba(0, 0, 0, 0.9) 4.5%,
+        #000 10%,
+        #000 90%,
+        rgba(0, 0, 0, 0.9) 95.5%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.88) 5%,
-        #000 11%,
-        #000 89%,
-        rgba(0, 0, 0, 0.88) 95%,
+        rgba(0, 0, 0, 0.9) 4.5%,
+        #000 10%,
+        #000 90%,
+        rgba(0, 0, 0, 0.9) 95.5%,
         transparent 100%
       );
     }
 
     .scroll-track {
       will-change: transform;
+      -webkit-transform: translate3d(0, 0, 0);
       transform: translate3d(0, 0, 0);
     }
 
     .conf-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding-bottom: 7px;
+      gap: 10px;
+      padding-bottom: 10px;
       list-style: none;
       margin: 0;
     }
 
-    /* Airy Tactile Single-Line Strip Layout on Pure White */
+    /* Hall-Scale Tactile Single-Line Strip Layout on Pure White */
     .conf-line {
       display: grid;
       grid-template-columns: var(--grid-cols);
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       margin: 0 4px;
-      padding: 12px 16px;
-      border-radius: 13px;
+      padding: 15px 20px;
+      border-radius: 16px;
       background: var(--bg-surface);
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      border-left: 3px solid rgba(13, 148, 136, 0.28);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 5px solid #0ea5e9;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
       text-decoration: none;
       color: inherit;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
@@ -340,94 +357,139 @@
 
     .conf-line:hover {
       background-color: var(--row-hover);
-      border-color: rgba(13, 148, 136, 0.32);
+      border-color: rgba(13, 148, 136, 0.36);
       border-left-color: var(--accent-teal);
-      box-shadow: 0 8px 22px -8px rgba(13, 148, 136, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 10px 26px -8px rgba(13, 148, 136, 0.18), 0 3px 8px rgba(15, 23, 42, 0.05);
       transform: translateX(3px);
     }
 
     .conf-line.urgent-row {
-      background: linear-gradient(90deg, #fff1f2 0%, rgba(255, 255, 255, 0.96) 42%);
-      border-color: rgba(244, 63, 94, 0.18);
+      background: linear-gradient(90deg, #fff1f2 0%, rgba(255, 255, 255, 0.97) 44%);
+      border-color: rgba(244, 63, 94, 0.22);
       border-left-color: #e11d48;
     }
 
     .conf-line.extended-row {
-      background: linear-gradient(90deg, #ecfdf5 0%, rgba(255, 255, 255, 0.96) 45%);
-      border-color: rgba(16, 185, 129, 0.22);
+      background: linear-gradient(90deg, #ecfdf5 0%, rgba(255, 255, 255, 0.97) 46%);
+      border-color: rgba(16, 185, 129, 0.25);
       border-left-color: #10b981;
     }
 
-    /* Column 1: Rank Tier Badge */
+    /* Column 1: Chunky High-Contrast Rank Tier Badge */
     .rank-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 46px;
-      height: 26px;
-      border-radius: 8px;
+      width: 58px;
+      height: 38px;
+      border-radius: 10px;
       font-family: var(--font-mono);
-      font-size: 0.77rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       letter-spacing: 0.02em;
     }
 
     .rank-astar {
-      color: var(--gold);
+      color: #92400e;
       background: var(--gold-bg);
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.16);
     }
 
     .rank-a {
-      color: var(--cyan);
+      color: #075985;
       background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
+      border: 1.5px solid var(--cyan-border);
     }
 
-    /* Column 2: Conference Acronym + Year */
+    /* Column 2: DISTINCTIVE HERO CONFERENCE NAMEPLAQUE (Comparatively Much Larger!) */
     .conf-name-cell {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
       min-width: 0;
-      overflow: hidden;
+    }
+
+    .venue-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 14px 6px 16px;
+      border-radius: 13px;
+      max-width: 100%;
+    }
+
+    .plaque-astar {
+      background: linear-gradient(135deg, #fffdf4 0%, #fef3c7 55%, #ecfdf5 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.42);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.11);
+    }
+
+    .plaque-a {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 1.5px solid rgba(14, 165, 233, 0.36);
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.09);
     }
 
     .conf-acronym {
-      font-size: 1.03rem;
+      font-family: var(--font-display);
+      font-size: 2.02rem;
+      font-size: clamp(1.72rem, 2.22vw, 2.35rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: #0b172a;
       white-space: nowrap;
+    }
+
+    .plaque-a .conf-acronym {
+      color: #083344;
+    }
+
+    .conf-acronym.long-name {
+      font-size: 1.55rem;
+      font-size: clamp(1.36rem, 1.72vw, 1.82rem);
+      letter-spacing: -0.04em;
     }
 
     .conf-year {
       font-family: var(--font-mono);
       font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .plaque-astar .conf-year {
+      background: #0f172a;
+      color: #fcd34d;
+    }
+
+    .plaque-a .conf-year {
+      background: #0284c7;
+      color: #ffffff;
     }
 
     /* Column 3: Refreshing Pastel Domain Tag + Location */
     .conf-meta-cell {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
       overflow: hidden;
     }
 
     .domain-tag {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
-      font-weight: 700;
-      padding: 2.5px 8px;
-      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
       background: #f1f5f9;
       color: #334155;
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       letter-spacing: 0.04em;
       flex-shrink: 0;
     }
@@ -440,8 +502,8 @@
     .domain-RO { background: #fdf4ff; color: #a21caf; border-color: #f5d0fe; }
 
     .conf-place {
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.94rem;
+      font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -454,9 +516,9 @@
       align-items: center;
       gap: 5px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3.5px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
       border-radius: 999px;
       letter-spacing: 0.03em;
       white-space: nowrap;
@@ -466,86 +528,150 @@
     .status-extended {
       color: var(--emerald);
       background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
+      border: 1.5px solid var(--emerald-border);
     }
 
     .status-released {
       color: var(--cyan);
       background: #f0f9ff;
-      border: 1px solid var(--cyan-border);
+      border: 1.5px solid var(--cyan-border);
     }
 
     .status-urgent {
       color: var(--coral);
       background: var(--coral-bg);
-      border: 1px solid var(--coral-border);
+      border: 1.5px solid var(--coral-border);
     }
 
     .status-rolling {
       color: var(--violet);
       background: var(--violet-bg);
-      border: 1px solid var(--violet-border);
+      border: 1.5px solid var(--violet-border);
     }
 
     .status-confirmed {
       color: #0f766e;
       background: #f0fdfa;
-      border: 1px solid #99f6e4;
+      border: 1.5px solid #99f6e4;
     }
 
     .status-estimated {
-      color: #64748b;
+      color: #475569;
       background: #f8fafc;
-      border: 1px dashed #cbd5e1;
+      border: 1.5px dashed #cbd5e1;
     }
 
-    /* Column 5: Deadlines (Abstract & Full Paper + Previous Crossed-Out Date if Extended) */
+    /* Column 5: Deadlines (Adjustable Abstract Pill + Crisp Paper Date, Never Clipped) */
     .deadline-cell {
       display: flex;
-      align-items: baseline;
-      gap: 9px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
       font-family: var(--font-mono);
       min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .abs-part {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #3730a3;
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: font-size 0.14s ease, padding 0.14s ease;
+    }
+
+    html.abs-s .abs-part { font-size: 0.84rem; padding: 2px 7px; }
+    html.abs-m .abs-part { font-size: 0.98rem; padding: 2.5px 9px; }
+    html.abs-l .abs-part { font-size: 1.12rem; padding: 3px 10px; }
+    html.abs-xl .abs-part { font-size: 1.30rem; padding: 4px 12px; }
+    html.abs-xxl .abs-part { font-size: 1.50rem; padding: 5px 14px; }
+
+    .paper-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
     }
 
     .paper-part {
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 1.12rem;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .old-date {
-      font-size: 0.75rem;
+      font-size: 0.88rem;
       color: var(--coral);
       text-decoration: line-through;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .tz-tag {
-      font-size: 0.69rem;
+      font-size: 0.76rem;
       color: #0f766e;
       background: #f0fdfa;
-      border: 1px solid #ccfbf1;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-weight: 600;
+      border: 1px solid #99f6e4;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
     }
 
-    /* Column 6: Live Ticking Countdown */
+    /* Abstract Date Size Stepper Control in Top HUD */
+    .abs-sizer {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .btn-step {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: #3730a3;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      line-height: 1;
+    }
+
+    .btn-step:hover:not(:disabled) {
+      background: #eef2ff;
+    }
+
+    .btn-step:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .abs-size-readout {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #3730a3;
+      padding: 4px 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Column 6: Bold Tabular Countdown */
     .countdown-cell {
       text-align: right;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.87rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -553,7 +679,7 @@
     .cd-soon { color: var(--amber); }
     .cd-normal { color: var(--accent-teal); }
     .cd-rolling { color: var(--violet); }
-    .cd-est { color: var(--text-muted); font-weight: 600; }
+    .cd-est { color: var(--text-secondary); font-weight: 700; }
 
     /* Minimal Refreshing Bottom Status Strip */
     .footer-bar {
@@ -561,10 +687,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 10px 4px 14px;
+      padding: 10px 4px 12px;
       border-top: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       flex-shrink: 0;
     }
@@ -595,59 +721,51 @@
       border: 1px solid var(--border-strong);
       box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
       color: var(--text-secondary);
-      font-size: 0.67rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
     }
 
-    /* Large 4K Smart TV / Wall Display scaling */
-    @media (min-width: 2100px) {
-      html {
-        font-size: 21px;
-      }
-      .app-shell {
-        max-width: 92vw;
-      }
-    }
-
-    /* Responsive adjustments for smaller screens */
-    @media (max-width: 1120px) {
+    /* 720p Smart TVs & Medium Displays (1100px - 1440px CSS viewport) */
+    @media (max-width: 1440px) {
       :root {
-        --grid-cols: 54px minmax(135px, 1.1fr) 124px minmax(220px, 1.8fr) 142px;
+        --grid-cols: 62px minmax(245px, 1.3fr) 154px minmax(295px, 1.65fr) 196px;
       }
       .col-meta, .conf-meta-cell {
         display: none;
       }
     }
 
-    @media (max-width: 780px) {
+    /* Tablets & Phones */
+    @media (max-width: 880px) {
+      html {
+        font-size: 15px;
+      }
       .app-shell {
-        padding: 0 14px;
+        padding: 0 10px;
       }
       :root {
-        --grid-cols: 46px minmax(115px, 1fr) minmax(150px, 1.4fr) 118px;
+        --grid-cols: 50px minmax(155px, 1.15fr) minmax(185px, 1.4fr) 134px;
       }
       .col-status, .status-cell, .footer-hints, .brand-sub {
         display: none;
       }
-      .abs-part {
-        display: none;
+      .conf-acronym {
+        font-size: 1.35rem;
       }
       .conf-line {
-        padding: 11px 8px;
+        padding: 11px 10px;
         gap: 10px;
       }
     }
-  
-    
-    
+
     /* Pure-CSS Screensaver Fallback (scrolls smoothly even if JS is blocked or still loading) */
     @keyframes cssFallbackScroll {
       0% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
       100% { -webkit-transform: translate3d(0, -50%, 0); transform: translate3d(0, -50%, 0); }
     }
     body:not(.js-ready) .scroll-track {
-      -webkit-animation: cssFallbackScroll 85s linear infinite;
-      animation: cssFallbackScroll 85s linear infinite;
+      -webkit-animation: cssFallbackScroll 95s linear infinite;
+      animation: cssFallbackScroll 95s linear infinite;
     }
     body:not(.js-ready) .scroll-track:hover {
       -webkit-animation-play-state: paused;
@@ -675,6 +793,13 @@
           <button class="btn-chip" data-filter="RO">Robotics</button>
         </div>
 
+        <div class="abs-sizer" role="group" aria-label="Adjust Abstract deadline font size">
+          <button id="absDecBtn" class="btn-step" title="Smaller Abstract date (Shortcut: Shift+A)">&minus;</button>
+          <span id="absSizeLabel" class="abs-size-readout" title="Cycle Abstract date size: S / M / L / XL / XXL (Shortcut: A)">Abs: L</span>
+          <button id="absIncBtn" class="btn-step" title="Larger Abstract date (Shortcut: A)">+</button>
+        </div>
+
+        <button id="sizeBtn" class="btn-action" title="Switch display text scale: Hall TV / XL Hall / Desk (Shortcut: G)">Size: Hall TV</button>
         <button id="tzBtn" class="btn-action" title="Toggle AoE (UTC-12) vs Local Time (Shortcut: T)">TZ: AoE</button>
         <button id="speedBtn" class="btn-action" title="Change screensaver scroll speed">1.0x</button>
         <button id="pauseBtn" class="btn-action" title="Pause / Resume scroll (Shortcut: Space)">Pause</button>
@@ -688,87 +813,87 @@
       <div>Conference</div>
       <div class="col-meta">Field &amp; Location</div>
       <div class="col-status">Status</div>
-      <div>Submission Deadline</div>
+      <div>Abstract &amp; Paper Deadline</div>
       <div class="col-right">Countdown</div>
     </div>
 
     <main id="viewport" class="screensaver-viewport" aria-label="Scrolling AI conference deadlines">
       <div id="scrollTrack" class="scroll-track">
         <div id="listPrimary" class="conf-list">
-          <a class="conf-line " href="https://eacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="eacl" title="Conference of the European Chapter of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">EACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Aug 3, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eacl">~219d (est)</div></a>
-          <a class="conf-line " href="https://2028.ieeeicassp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icassp" title="IEEE International Conference on Acoustics, Speech and Signal Processing — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICASSP</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Tokyo, Japan · May 28-Jun 3, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icassp">~269d (est)</div></a>
-          <a class="conf-line astar-row" href="https://kr.org/" target="_blank" rel="noopener noreferrer" data-conf-key="kr" title="International Conference on Principles of Knowledge Representation and Reasoning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 23 ·</span><span class="paper-part">Paper: Apr 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="kr">122d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://iclr.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="iclr" title="International Conference on Learning Representations — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICLR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 18 ·</span><span class="paper-part">Paper: Sep 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="iclr">~272d (est)</div></a>
-          <a class="conf-line astar-row" href="https://iccv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="iccv" title="IEEE/CVF International Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICCV</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Hong Kong · Oct 3-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 4 ·</span><span class="paper-part">Paper: Mar 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="iccv">74d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://sigir.org/" target="_blank" rel="noopener noreferrer" data-conf-key="sigir" title="ACM SIGIR Conference on Research and Development in Information Retrieval — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">SIGIR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Jul 18-24, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 21, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="sigir">25d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://ecmlpkdd.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ecml-pkdd" title="European Conference on Machine Learning and Knowledge Discovery in Databases — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ECML-PKDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 5 ·</span><span class="paper-part">Paper: Mar 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="ecml-pkdd">75d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">CVPR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">June 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Nov 10 ·</span><span class="paper-part">Paper: Nov 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cvpr">~324d (est)</div></a>
-          <a class="conf-line astar-row" href="https://icml.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="icml" title="International Conference on Machine Learning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICML</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="icml">26d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://kdd.org/kdd2027/" target="_blank" rel="noopener noreferrer" data-conf-key="kdd" title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Aug 1-5, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 18 ·</span><span class="paper-part">Cycle 2: Jan 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="kdd">29d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://www.wsdm-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="wsdm" title="ACM International Conference on Web Search and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WSDM</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Aug 6 ·</span><span class="paper-part">Paper: Aug 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wsdm">~229d (est)</div></a>
-          <a class="conf-line astar-row" href="https://learningtheory.org/" target="_blank" rel="noopener noreferrer" data-conf-key="colt" title="Annual Conference on Learning Theory — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">COLT</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Tokyo, Japan · Jun 28-Jul 2, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Jan 29, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="colt">33d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://wacv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="wacv" title="IEEE/CVF Winter Conference on Applications of Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">WACV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Winter 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jun 21 ·</span><span class="paper-part">Round 1: Jun 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wacv">~183d (est)</div></a>
-          <a class="conf-line " href="https://aistats.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aistats" title="International Conference on Artificial Intelligence and Statistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">AISTATS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 29 ·</span><span class="paper-part">Paper: Oct 6, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aistats">~283d (est)</div></a>
-          <a class="conf-line astar-row" href="https://eccv.ecva.net/" target="_blank" rel="noopener noreferrer" data-conf-key="eccv" title="European Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ECCV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 26 ·</span><span class="paper-part">Paper: Mar 5, 2028</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eccv">~434d (est)</div></a>
-          <a class="conf-line astar-row" href="https://www.ifaamas.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aamas" title="International Conference on Autonomous Agents and Multiagent Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAMAS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">May 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 1 ·</span><span class="paper-part">Paper: Oct 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aamas">~285d (est)</div></a>
-          <a class="conf-line astar-row" href="https://neurips.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="neurips" title="Advances in Neural Information Processing Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">NeurIPS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">December 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 7 ·</span><span class="paper-part">Paper: May 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="neurips">~138d (est)</div></a>
-          <a class="conf-line " href="https://coling.org/" target="_blank" rel="noopener noreferrer" data-conf-key="coling" title="International Conference on Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">COLING</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">2028 Cycle</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="coling">~289d (est)</div></a>
-          <a class="conf-line " href="https://naacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="naacl" title="Annual Conference of the North American Chapter of the ACL — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">NAACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 15, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="naacl">~292d (est)</div></a>
-          <a class="conf-line " href="https://www.isca-speech.org/" target="_blank" rel="noopener noreferrer" data-conf-key="interspeech" title="Annual Conference of the International Speech Communication Association — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">INTERSPEECH</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 9, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="interspeech">44d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.cikm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="cikm" title="ACM International Conference on Information and Knowledge Management — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CIKM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 15 ·</span><span class="paper-part">Paper: May 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cikm">~146d (est)</div></a>
-          <a class="conf-line astar-row" href="https://2027.emnlp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="emnlp" title="Conference on Empirical Methods in Natural Language Processing — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">EMNLP</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Riviera Maya, Mexico · Nov 2-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Apr 5, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="emnlp">99d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.corl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="corl" title="Conference on Robot Learning — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CoRL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Paris, France · Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: May 27, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="corl">~151d (est)</div></a>
-          <a class="conf-line " href="https://recsys.acm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="recsys" title="ACM Conference on Recommender Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">RecSys</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 1 ·</span><span class="paper-part">Paper: Apr 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="recsys">102d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://www.thewebconf.org/" target="_blank" rel="noopener noreferrer" data-conf-key="www" title="The ACM Web Conference (TheWebConf) — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WWW</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 18 ·</span><span class="paper-part">Paper: Oct 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="www">~302d (est)</div></a>
-          <a class="conf-line astar-row" href="https://icaps-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icaps" title="International Conference on Automated Planning and Scheduling — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICAPS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Summer 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Dec 7 ·</span><span class="paper-part">Paper: Dec 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icaps">~352d (est)</div></a>
-          <a class="conf-line astar-row" href="https://jmlr.org/tmlr/" target="_blank" rel="noopener noreferrer" data-conf-key="tmlr" title="Transactions on Machine Learning Research — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">TMLR</span><span class="conf-year">Rolling</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">OpenReview · J2C Track (NeurIPS / ICLR / ICML)</span></div><div class="status-cell"><span class="status-pill status-rolling">↻ REOPENS JAN 2</span></div><div class="deadline-cell"><span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens Jan 2, 2027</span></div><div class="countdown-cell cd-rolling" data-cd-for="tmlr">04d 12h 12m 00s</div></a>
-          <a class="conf-line astar-row" href="https://www.sigmm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acmmm" title="ACM International Conference on Multimedia — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACM MM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 6 ·</span><span class="paper-part">Paper: Apr 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="acmmm">~107d (est)</div></a>
-          <a class="conf-line urgent-row" href="https://2027.aclweb.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acl" title="Annual Meeting of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Kyoto, Japan · Aug 2027</span></div><div class="status-cell"><span class="status-pill status-urgent">● CLOSING SOON</span></div><div class="deadline-cell"><span class="paper-part">ARR Paper: Jan 4, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-urgent" data-cd-for="acl">08d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://miccai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="miccai" title="Medical Image Computing and Computer Assisted Intervention — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">MICCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 11 ·</span><span class="paper-part">Paper: Feb 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="miccai">60d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://roboticsconference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="rss" title="Robotics: Science and Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">RSS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Stage 2: Apr 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="rss">110d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.auai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="uai" title="Conference on Uncertainty in Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">UAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Toronto, Canada · Aug 16-20, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 26, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="uai">61d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra" target="_blank" rel="noopener noreferrer" data-conf-key="icra" title="IEEE International Conference on Robotics and Automation — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICRA</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Rio de Janeiro, Brazil · May 15-19, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 15, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-est" data-cd-for="icra">~262d (est)</div></a>
-          <a class="conf-line " href="https://www.ieee-ras.org/" target="_blank" rel="noopener noreferrer" data-conf-key="iros" title="IEEE/RSJ International Conference on Intelligent Robots and Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">IROS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Mar 1, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-normal" data-cd-for="iros">63d 20h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener noreferrer" data-conf-key="aaai" title="AAAI Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAAI</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">February 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jul 21 ·</span><span class="paper-part">Paper: Jul 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aaai">~213d (est)</div></a>
-          <a class="conf-line astar-row" href="https://ijcai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ijcai" title="International Joint Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">IJCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">August 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 4 ·</span><span class="paper-part">Paper: Jan 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="ijcai">15d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.corl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="corl" title="Conference on Robot Learning — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">CoRL</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Paris, France · Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: May 27, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="corl">~151d (est)</div></a>
+          <a class="conf-line " href="https://recsys.acm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="recsys" title="ACM Conference on Recommender Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">RecSys</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 1</span><span class="paper-group"><span class="paper-part">Paper: Apr 8, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="recsys">102d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.thewebconf.org/" target="_blank" rel="noopener noreferrer" data-conf-key="www" title="The ACM Web Conference (TheWebConf) — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">WWW</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 18</span><span class="paper-group"><span class="paper-part">Paper: Oct 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="www">~302d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icaps-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icaps" title="International Conference on Automated Planning and Scheduling — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICAPS</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Summer 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Dec 7</span><span class="paper-group"><span class="paper-part">Paper: Dec 14, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="icaps">~352d (est)</div></a>
+          <a class="conf-line astar-row" href="https://jmlr.org/tmlr/" target="_blank" rel="noopener noreferrer" data-conf-key="tmlr" title="Transactions on Machine Learning Research — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">TMLR</span><span class="conf-year">Rolling</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">OpenReview · J2C Track (NeurIPS / ICLR / ICML)</span></div><div class="status-cell"><span class="status-pill status-rolling">↻ REOPENS JAN 2</span></div><div class="deadline-cell"><span class="abs-part">Annual Dec Pause</span><span class="paper-group"><span class="paper-part">Reopens Jan 2, 2027</span></span></div><div class="countdown-cell cd-rolling" data-cd-for="tmlr">04d 12h 12m 00s</div></a>
+          <a class="conf-line astar-row" href="https://www.sigmm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acmmm" title="ACM International Conference on Multimedia — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ACM MM</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 6</span><span class="paper-group"><span class="paper-part">Paper: Apr 13, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="acmmm">~107d (est)</div></a>
+          <a class="conf-line urgent-row" href="https://2027.aclweb.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acl" title="Annual Meeting of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ACL</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Kyoto, Japan · Aug 2027</span></div><div class="status-cell"><span class="status-pill status-urgent">● CLOSING SOON</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">ARR Paper: Jan 4, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-urgent" data-cd-for="acl">08d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://miccai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="miccai" title="Medical Image Computing and Computer Assisted Intervention — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">MICCAI</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 11</span><span class="paper-group"><span class="paper-part">Paper: Feb 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="miccai">60d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://roboticsconference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="rss" title="Robotics: Science and Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">RSS</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Stage 2: Apr 16, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="rss">110d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.auai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="uai" title="Conference on Uncertainty in Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">UAI</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Toronto, Canada · Aug 16-20, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Feb 26, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="uai">61d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra" target="_blank" rel="noopener noreferrer" data-conf-key="icra" title="IEEE International Conference on Robotics and Automation — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">ICRA</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Rio de Janeiro, Brazil · May 15-19, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Sep 15, 2027</span><span class="tz-tag">UTC-8</span></span></div><div class="countdown-cell cd-est" data-cd-for="icra">~262d (est)</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/" target="_blank" rel="noopener noreferrer" data-conf-key="iros" title="IEEE/RSJ International Conference on Intelligent Robots and Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">IROS</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Mar 1, 2027</span><span class="tz-tag">UTC-8</span></span></div><div class="countdown-cell cd-normal" data-cd-for="iros">63d 20h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener noreferrer" data-conf-key="aaai" title="AAAI Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">AAAI</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">February 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jul 21</span><span class="paper-group"><span class="paper-part">Paper: Jul 28, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="aaai">~213d (est)</div></a>
+          <a class="conf-line astar-row" href="https://ijcai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ijcai" title="International Joint Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">IJCAI</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">August 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 4</span><span class="paper-group"><span class="paper-part">Paper: Jan 11, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="ijcai">15d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://eacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="eacl" title="Conference of the European Chapter of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">EACL</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Aug 3, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="eacl">~219d (est)</div></a>
+          <a class="conf-line " href="https://2028.ieeeicassp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icassp" title="IEEE International Conference on Acoustics, Speech and Signal Processing — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">ICASSP</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Tokyo, Japan · May 28-Jun 3, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Sep 22, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="icassp">~269d (est)</div></a>
+          <a class="conf-line astar-row" href="https://kr.org/" target="_blank" rel="noopener noreferrer" data-conf-key="kr" title="International Conference on Principles of Knowledge Representation and Reasoning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">KR</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 23</span><span class="paper-group"><span class="paper-part">Paper: Apr 28, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="kr">122d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://iclr.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="iclr" title="International Conference on Learning Representations — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICLR</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 18</span><span class="paper-group"><span class="paper-part">Paper: Sep 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="iclr">~272d (est)</div></a>
+          <a class="conf-line astar-row" href="https://iccv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="iccv" title="IEEE/CVF International Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICCV</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Hong Kong · Oct 3-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 4</span><span class="paper-group"><span class="paper-part">Paper: Mar 11, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="iccv">74d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://sigir.org/" target="_blank" rel="noopener noreferrer" data-conf-key="sigir" title="ACM SIGIR Conference on Research and Development in Information Retrieval — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">SIGIR</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Jul 18-24, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14</span><span class="paper-group"><span class="paper-part">Paper: Jan 21, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="sigir">25d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://ecmlpkdd.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ecml-pkdd" title="European Conference on Machine Learning and Knowledge Discovery in Databases — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym long-name">ECML-PKDD</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 5</span><span class="paper-group"><span class="paper-part">Paper: Mar 12, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="ecml-pkdd">75d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">CVPR</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">June 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Nov 10</span><span class="paper-group"><span class="paper-part">Paper: Nov 16, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="cvpr">~324d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icml.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="icml" title="International Conference on Machine Learning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICML</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14</span><span class="paper-group"><span class="paper-part">Paper: Jan 22, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="icml">26d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://kdd.org/kdd2027/" target="_blank" rel="noopener noreferrer" data-conf-key="kdd" title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">KDD</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Aug 1-5, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 18</span><span class="paper-group"><span class="paper-part">Cycle 2: Jan 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="kdd">29d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.wsdm-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="wsdm" title="ACM International Conference on Web Search and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">WSDM</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Aug 6</span><span class="paper-group"><span class="paper-part">Paper: Aug 13, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="wsdm">~229d (est)</div></a>
+          <a class="conf-line astar-row" href="https://learningtheory.org/" target="_blank" rel="noopener noreferrer" data-conf-key="colt" title="Annual Conference on Learning Theory — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">COLT</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Tokyo, Japan · Jun 28-Jul 2, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Jan 29, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="colt">33d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://wacv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="wacv" title="IEEE/CVF Winter Conference on Applications of Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">WACV</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Winter 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jun 21</span><span class="paper-group"><span class="paper-part">Round 1: Jun 28, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="wacv">~183d (est)</div></a>
+          <a class="conf-line " href="https://aistats.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aistats" title="International Conference on Artificial Intelligence and Statistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">AISTATS</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 29</span><span class="paper-group"><span class="paper-part">Paper: Oct 6, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="aistats">~283d (est)</div></a>
+          <a class="conf-line astar-row" href="https://eccv.ecva.net/" target="_blank" rel="noopener noreferrer" data-conf-key="eccv" title="European Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ECCV</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 26</span><span class="paper-group"><span class="paper-part">Paper: Mar 5, 2028</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="eccv">~434d (est)</div></a>
+          <a class="conf-line astar-row" href="https://www.ifaamas.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aamas" title="International Conference on Autonomous Agents and Multiagent Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">AAMAS</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">May 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 1</span><span class="paper-group"><span class="paper-part">Paper: Oct 8, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="aamas">~285d (est)</div></a>
+          <a class="conf-line astar-row" href="https://neurips.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="neurips" title="Advances in Neural Information Processing Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">NeurIPS</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">December 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 7</span><span class="paper-group"><span class="paper-part">Paper: May 14, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="neurips">~138d (est)</div></a>
+          <a class="conf-line " href="https://coling.org/" target="_blank" rel="noopener noreferrer" data-conf-key="coling" title="International Conference on Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">COLING</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">2028 Cycle</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Oct 12, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="coling">~289d (est)</div></a>
+          <a class="conf-line " href="https://naacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="naacl" title="Annual Conference of the North American Chapter of the ACL — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">NAACL</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Oct 15, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="naacl">~292d (est)</div></a>
+          <a class="conf-line " href="https://www.isca-speech.org/" target="_blank" rel="noopener noreferrer" data-conf-key="interspeech" title="Annual Conference of the International Speech Communication Association — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym long-name">INTERSPEECH</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Feb 9, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="interspeech">44d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.cikm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="cikm" title="ACM International Conference on Information and Knowledge Management — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">CIKM</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 15</span><span class="paper-group"><span class="paper-part">Paper: May 22, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="cikm">~146d (est)</div></a>
+          <a class="conf-line astar-row" href="https://2027.emnlp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="emnlp" title="Conference on Empirical Methods in Natural Language Processing — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">EMNLP</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Riviera Maya, Mexico · Nov 2-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Apr 5, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="emnlp">99d 00h 11m 59s</div></a>
         </div>
         <div id="listClone" class="conf-list" aria-hidden="true">
-          <a class="conf-line " href="https://eacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="eacl" title="Conference of the European Chapter of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">EACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Aug 3, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eacl">~219d (est)</div></a>
-          <a class="conf-line " href="https://2028.ieeeicassp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icassp" title="IEEE International Conference on Acoustics, Speech and Signal Processing — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICASSP</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Tokyo, Japan · May 28-Jun 3, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icassp">~269d (est)</div></a>
-          <a class="conf-line astar-row" href="https://kr.org/" target="_blank" rel="noopener noreferrer" data-conf-key="kr" title="International Conference on Principles of Knowledge Representation and Reasoning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 23 ·</span><span class="paper-part">Paper: Apr 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="kr">122d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://iclr.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="iclr" title="International Conference on Learning Representations — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICLR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 18 ·</span><span class="paper-part">Paper: Sep 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="iclr">~272d (est)</div></a>
-          <a class="conf-line astar-row" href="https://iccv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="iccv" title="IEEE/CVF International Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICCV</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Hong Kong · Oct 3-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 4 ·</span><span class="paper-part">Paper: Mar 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="iccv">74d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://sigir.org/" target="_blank" rel="noopener noreferrer" data-conf-key="sigir" title="ACM SIGIR Conference on Research and Development in Information Retrieval — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">SIGIR</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Jul 18-24, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 21, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="sigir">25d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://ecmlpkdd.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ecml-pkdd" title="European Conference on Machine Learning and Knowledge Discovery in Databases — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ECML-PKDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 5 ·</span><span class="paper-part">Paper: Mar 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="ecml-pkdd">75d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">CVPR</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">June 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Nov 10 ·</span><span class="paper-part">Paper: Nov 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cvpr">~324d (est)</div></a>
-          <a class="conf-line astar-row" href="https://icml.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="icml" title="International Conference on Machine Learning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICML</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14 ·</span><span class="paper-part">Paper: Jan 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="icml">26d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://kdd.org/kdd2027/" target="_blank" rel="noopener noreferrer" data-conf-key="kdd" title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">KDD</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Aug 1-5, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 18 ·</span><span class="paper-part">Cycle 2: Jan 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="kdd">29d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://www.wsdm-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="wsdm" title="ACM International Conference on Web Search and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WSDM</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Aug 6 ·</span><span class="paper-part">Paper: Aug 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wsdm">~229d (est)</div></a>
-          <a class="conf-line astar-row" href="https://learningtheory.org/" target="_blank" rel="noopener noreferrer" data-conf-key="colt" title="Annual Conference on Learning Theory — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">COLT</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Tokyo, Japan · Jun 28-Jul 2, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Jan 29, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="colt">33d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://wacv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="wacv" title="IEEE/CVF Winter Conference on Applications of Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">WACV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Winter 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jun 21 ·</span><span class="paper-part">Round 1: Jun 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="wacv">~183d (est)</div></a>
-          <a class="conf-line " href="https://aistats.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aistats" title="International Conference on Artificial Intelligence and Statistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">AISTATS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 29 ·</span><span class="paper-part">Paper: Oct 6, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aistats">~283d (est)</div></a>
-          <a class="conf-line astar-row" href="https://eccv.ecva.net/" target="_blank" rel="noopener noreferrer" data-conf-key="eccv" title="European Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ECCV</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 26 ·</span><span class="paper-part">Paper: Mar 5, 2028</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="eccv">~434d (est)</div></a>
-          <a class="conf-line astar-row" href="https://www.ifaamas.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aamas" title="International Conference on Autonomous Agents and Multiagent Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAMAS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">May 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 1 ·</span><span class="paper-part">Paper: Oct 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aamas">~285d (est)</div></a>
-          <a class="conf-line astar-row" href="https://neurips.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="neurips" title="Advances in Neural Information Processing Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">NeurIPS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">December 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 7 ·</span><span class="paper-part">Paper: May 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="neurips">~138d (est)</div></a>
-          <a class="conf-line " href="https://coling.org/" target="_blank" rel="noopener noreferrer" data-conf-key="coling" title="International Conference on Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">COLING</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">2028 Cycle</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 12, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="coling">~289d (est)</div></a>
-          <a class="conf-line " href="https://naacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="naacl" title="Annual Conference of the North American Chapter of the ACL — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">NAACL</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Oct 15, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="naacl">~292d (est)</div></a>
-          <a class="conf-line " href="https://www.isca-speech.org/" target="_blank" rel="noopener noreferrer" data-conf-key="interspeech" title="Annual Conference of the International Speech Communication Association — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">INTERSPEECH</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 9, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="interspeech">44d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.cikm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="cikm" title="ACM International Conference on Information and Knowledge Management — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CIKM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 15 ·</span><span class="paper-part">Paper: May 22, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="cikm">~146d (est)</div></a>
-          <a class="conf-line astar-row" href="https://2027.emnlp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="emnlp" title="Conference on Empirical Methods in Natural Language Processing — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">EMNLP</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Riviera Maya, Mexico · Nov 2-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">via ARR: Apr 5, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="emnlp">99d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.corl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="corl" title="Conference on Robot Learning — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">CoRL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Paris, France · Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: May 27, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="corl">~151d (est)</div></a>
-          <a class="conf-line " href="https://recsys.acm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="recsys" title="ACM Conference on Recommender Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">RecSys</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 1 ·</span><span class="paper-part">Paper: Apr 8, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="recsys">102d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://www.thewebconf.org/" target="_blank" rel="noopener noreferrer" data-conf-key="www" title="The ACM Web Conference (TheWebConf) — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">WWW</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 18 ·</span><span class="paper-part">Paper: Oct 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="www">~302d (est)</div></a>
-          <a class="conf-line astar-row" href="https://icaps-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icaps" title="International Conference on Automated Planning and Scheduling — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ICAPS</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Summer 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Dec 7 ·</span><span class="paper-part">Paper: Dec 14, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="icaps">~352d (est)</div></a>
-          <a class="conf-line astar-row" href="https://jmlr.org/tmlr/" target="_blank" rel="noopener noreferrer" data-conf-key="tmlr" title="Transactions on Machine Learning Research — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">TMLR</span><span class="conf-year">Rolling</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">OpenReview · J2C Track (NeurIPS / ICLR / ICML)</span></div><div class="status-cell"><span class="status-pill status-rolling">↻ REOPENS JAN 2</span></div><div class="deadline-cell"><span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens Jan 2, 2027</span></div><div class="countdown-cell cd-rolling" data-cd-for="tmlr">04d 12h 12m 00s</div></a>
-          <a class="conf-line astar-row" href="https://www.sigmm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acmmm" title="ACM International Conference on Multimedia — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACM MM</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 6 ·</span><span class="paper-part">Paper: Apr 13, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="acmmm">~107d (est)</div></a>
-          <a class="conf-line urgent-row" href="https://2027.aclweb.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acl" title="Annual Meeting of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">ACL</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Kyoto, Japan · Aug 2027</span></div><div class="status-cell"><span class="status-pill status-urgent">● CLOSING SOON</span></div><div class="deadline-cell"><span class="paper-part">ARR Paper: Jan 4, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-urgent" data-cd-for="acl">08d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://miccai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="miccai" title="Medical Image Computing and Computer Assisted Intervention — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">MICCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 11 ·</span><span class="paper-part">Paper: Feb 25, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="miccai">60d 00h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://roboticsconference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="rss" title="Robotics: Science and Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">RSS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Stage 2: Apr 16, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="rss">110d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.auai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="uai" title="Conference on Uncertainty in Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">UAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Toronto, Canada · Aug 16-20, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Feb 26, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-normal" data-cd-for="uai">61d 00h 11m 59s</div></a>
-          <a class="conf-line " href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra" target="_blank" rel="noopener noreferrer" data-conf-key="icra" title="IEEE International Conference on Robotics and Automation — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">ICRA</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Rio de Janeiro, Brazil · May 15-19, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-part">Paper: Sep 15, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-est" data-cd-for="icra">~262d (est)</div></a>
-          <a class="conf-line " href="https://www.ieee-ras.org/" target="_blank" rel="noopener noreferrer" data-conf-key="iros" title="IEEE/RSJ International Conference on Intelligent Robots and Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><span class="conf-acronym">IROS</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-part">Paper: Mar 1, 2027</span><span class="tz-tag">UTC-8</span></div><div class="countdown-cell cd-normal" data-cd-for="iros">63d 20h 11m 59s</div></a>
-          <a class="conf-line astar-row" href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener noreferrer" data-conf-key="aaai" title="AAAI Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">AAAI</span><span class="conf-year">2028</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">February 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jul 21 ·</span><span class="paper-part">Paper: Jul 28, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-est" data-cd-for="aaai">~213d (est)</div></a>
-          <a class="conf-line astar-row" href="https://ijcai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ijcai" title="International Joint Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><span class="conf-acronym">IJCAI</span><span class="conf-year">2027</span></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">August 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 4 ·</span><span class="paper-part">Paper: Jan 11, 2027</span><span class="tz-tag">AoE</span></div><div class="countdown-cell cd-soon" data-cd-for="ijcai">15d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.corl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="corl" title="Conference on Robot Learning — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">CoRL</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Paris, France · Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: May 27, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="corl">~151d (est)</div></a>
+          <a class="conf-line " href="https://recsys.acm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="recsys" title="ACM Conference on Recommender Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">RecSys</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 1</span><span class="paper-group"><span class="paper-part">Paper: Apr 8, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="recsys">102d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.thewebconf.org/" target="_blank" rel="noopener noreferrer" data-conf-key="www" title="The ACM Web Conference (TheWebConf) — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">WWW</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 18</span><span class="paper-group"><span class="paper-part">Paper: Oct 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="www">~302d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icaps-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icaps" title="International Conference on Automated Planning and Scheduling — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICAPS</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Summer 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Dec 7</span><span class="paper-group"><span class="paper-part">Paper: Dec 14, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="icaps">~352d (est)</div></a>
+          <a class="conf-line astar-row" href="https://jmlr.org/tmlr/" target="_blank" rel="noopener noreferrer" data-conf-key="tmlr" title="Transactions on Machine Learning Research — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">TMLR</span><span class="conf-year">Rolling</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">OpenReview · J2C Track (NeurIPS / ICLR / ICML)</span></div><div class="status-cell"><span class="status-pill status-rolling">↻ REOPENS JAN 2</span></div><div class="deadline-cell"><span class="abs-part">Annual Dec Pause</span><span class="paper-group"><span class="paper-part">Reopens Jan 2, 2027</span></span></div><div class="countdown-cell cd-rolling" data-cd-for="tmlr">04d 12h 12m 00s</div></a>
+          <a class="conf-line astar-row" href="https://www.sigmm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acmmm" title="ACM International Conference on Multimedia — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ACM MM</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 6</span><span class="paper-group"><span class="paper-part">Paper: Apr 13, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="acmmm">~107d (est)</div></a>
+          <a class="conf-line urgent-row" href="https://2027.aclweb.org/" target="_blank" rel="noopener noreferrer" data-conf-key="acl" title="Annual Meeting of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ACL</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Kyoto, Japan · Aug 2027</span></div><div class="status-cell"><span class="status-pill status-urgent">● CLOSING SOON</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">ARR Paper: Jan 4, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-urgent" data-cd-for="acl">08d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://miccai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="miccai" title="Medical Image Computing and Computer Assisted Intervention — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">MICCAI</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 11</span><span class="paper-group"><span class="paper-part">Paper: Feb 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="miccai">60d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://roboticsconference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="rss" title="Robotics: Science and Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">RSS</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Stage 2: Apr 16, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="rss">110d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.auai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="uai" title="Conference on Uncertainty in Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">UAI</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Toronto, Canada · Aug 16-20, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Feb 26, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="uai">61d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra" target="_blank" rel="noopener noreferrer" data-conf-key="icra" title="IEEE International Conference on Robotics and Automation — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">ICRA</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">Rio de Janeiro, Brazil · May 15-19, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Sep 15, 2027</span><span class="tz-tag">UTC-8</span></span></div><div class="countdown-cell cd-est" data-cd-for="icra">~262d (est)</div></a>
+          <a class="conf-line " href="https://www.ieee-ras.org/" target="_blank" rel="noopener noreferrer" data-conf-key="iros" title="IEEE/RSJ International Conference on Intelligent Robots and Systems — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">IROS</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-RO">RO</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Mar 1, 2027</span><span class="tz-tag">UTC-8</span></span></div><div class="countdown-cell cd-normal" data-cd-for="iros">63d 20h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener noreferrer" data-conf-key="aaai" title="AAAI Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">AAAI</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">February 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jul 21</span><span class="paper-group"><span class="paper-part">Paper: Jul 28, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="aaai">~213d (est)</div></a>
+          <a class="conf-line astar-row" href="https://ijcai.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ijcai" title="International Joint Conference on Artificial Intelligence — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">IJCAI</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">August 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 4</span><span class="paper-group"><span class="paper-part">Paper: Jan 11, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="ijcai">15d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://eacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="eacl" title="Conference of the European Chapter of the Association for Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">EACL</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Aug 3, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="eacl">~219d (est)</div></a>
+          <a class="conf-line " href="https://2028.ieeeicassp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="icassp" title="IEEE International Conference on Acoustics, Speech and Signal Processing — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">ICASSP</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Tokyo, Japan · May 28-Jun 3, 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Sep 22, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="icassp">~269d (est)</div></a>
+          <a class="conf-line astar-row" href="https://kr.org/" target="_blank" rel="noopener noreferrer" data-conf-key="kr" title="International Conference on Principles of Knowledge Representation and Reasoning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">KR</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">Autumn 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Apr 23</span><span class="paper-group"><span class="paper-part">Paper: Apr 28, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="kr">122d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://iclr.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="iclr" title="International Conference on Learning Representations — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICLR</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 18</span><span class="paper-group"><span class="paper-part">Paper: Sep 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="iclr">~272d (est)</div></a>
+          <a class="conf-line astar-row" href="https://iccv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="iccv" title="IEEE/CVF International Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICCV</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Hong Kong · Oct 3-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 4</span><span class="paper-group"><span class="paper-part">Paper: Mar 11, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="iccv">74d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://sigir.org/" target="_blank" rel="noopener noreferrer" data-conf-key="sigir" title="ACM SIGIR Conference on Research and Development in Information Retrieval — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">SIGIR</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Jul 18-24, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14</span><span class="paper-group"><span class="paper-part">Paper: Jan 21, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="sigir">25d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://ecmlpkdd.org/" target="_blank" rel="noopener noreferrer" data-conf-key="ecml-pkdd" title="European Conference on Machine Learning and Knowledge Discovery in Databases — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym long-name">ECML-PKDD</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Mar 5</span><span class="paper-group"><span class="paper-part">Paper: Mar 12, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="ecml-pkdd">75d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">CVPR</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">June 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Nov 10</span><span class="paper-group"><span class="paper-part">Paper: Nov 16, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="cvpr">~324d (est)</div></a>
+          <a class="conf-line astar-row" href="https://icml.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="icml" title="International Conference on Machine Learning — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ICML</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">July 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 14</span><span class="paper-group"><span class="paper-part">Paper: Jan 22, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="icml">26d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://kdd.org/kdd2027/" target="_blank" rel="noopener noreferrer" data-conf-key="kdd" title="ACM SIGKDD Conference on Knowledge Discovery and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">KDD</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">San Jose, USA · Aug 1-5, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jan 18</span><span class="paper-group"><span class="paper-part">Cycle 2: Jan 25, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="kdd">29d 00h 11m 59s</div></a>
+          <a class="conf-line astar-row" href="https://www.wsdm-conference.org/" target="_blank" rel="noopener noreferrer" data-conf-key="wsdm" title="ACM International Conference on Web Search and Data Mining — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">WSDM</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Aug 6</span><span class="paper-group"><span class="paper-part">Paper: Aug 13, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="wsdm">~229d (est)</div></a>
+          <a class="conf-line astar-row" href="https://learningtheory.org/" target="_blank" rel="noopener noreferrer" data-conf-key="colt" title="Annual Conference on Learning Theory — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">COLT</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Tokyo, Japan · Jun 28-Jul 2, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Jan 29, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="colt">33d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://wacv.thecvf.com/" target="_blank" rel="noopener noreferrer" data-conf-key="wacv" title="IEEE/CVF Winter Conference on Applications of Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">WACV</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Winter 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Jun 21</span><span class="paper-group"><span class="paper-part">Round 1: Jun 28, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="wacv">~183d (est)</div></a>
+          <a class="conf-line " href="https://aistats.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aistats" title="International Conference on Artificial Intelligence and Statistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">AISTATS</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Sep 29</span><span class="paper-group"><span class="paper-part">Paper: Oct 6, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="aistats">~283d (est)</div></a>
+          <a class="conf-line astar-row" href="https://eccv.ecva.net/" target="_blank" rel="noopener noreferrer" data-conf-key="eccv" title="European Conference on Computer Vision — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">ECCV</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-CV">CV</span><span class="conf-place">Autumn 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Feb 26</span><span class="paper-group"><span class="paper-part">Paper: Mar 5, 2028</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="eccv">~434d (est)</div></a>
+          <a class="conf-line astar-row" href="https://www.ifaamas.org/" target="_blank" rel="noopener noreferrer" data-conf-key="aamas" title="International Conference on Autonomous Agents and Multiagent Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">AAMAS</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-AI">AI</span><span class="conf-place">May 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: Oct 1</span><span class="paper-group"><span class="paper-part">Paper: Oct 8, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="aamas">~285d (est)</div></a>
+          <a class="conf-line astar-row" href="https://neurips.cc/" target="_blank" rel="noopener noreferrer" data-conf-key="neurips" title="Advances in Neural Information Processing Systems — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">NeurIPS</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-ML">ML</span><span class="conf-place">December 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 7</span><span class="paper-group"><span class="paper-part">Paper: May 14, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="neurips">~138d (est)</div></a>
+          <a class="conf-line " href="https://coling.org/" target="_blank" rel="noopener noreferrer" data-conf-key="coling" title="International Conference on Computational Linguistics — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">COLING</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">2028 Cycle</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Oct 12, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="coling">~289d (est)</div></a>
+          <a class="conf-line " href="https://naacl.org/" target="_blank" rel="noopener noreferrer" data-conf-key="naacl" title="Annual Conference of the North American Chapter of the ACL — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">NAACL</span><span class="conf-year">2028</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Spring 2028</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Oct 15, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="naacl">~292d (est)</div></a>
+          <a class="conf-line " href="https://www.isca-speech.org/" target="_blank" rel="noopener noreferrer" data-conf-key="interspeech" title="Annual Conference of the International Speech Communication Association — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym long-name">INTERSPEECH</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">September 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">Paper: Feb 9, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-soon" data-cd-for="interspeech">44d 00h 11m 59s</div></a>
+          <a class="conf-line " href="https://www.cikm.org/" target="_blank" rel="noopener noreferrer" data-conf-key="cikm" title="ACM International Conference on Information and Knowledge Management — Click to open official conference page"><div><span class="rank-badge rank-a">A</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-a"><span class="conf-acronym">CIKM</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-DM">DM</span><span class="conf-place">October 2027</span></div><div class="status-cell"><span class="status-pill status-estimated">~ EST. CFP</span></div><div class="deadline-cell"><span class="abs-part">Abs: May 15</span><span class="paper-group"><span class="paper-part">Paper: May 22, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-est" data-cd-for="cikm">~146d (est)</div></a>
+          <a class="conf-line astar-row" href="https://2027.emnlp.org/" target="_blank" rel="noopener noreferrer" data-conf-key="emnlp" title="Conference on Empirical Methods in Natural Language Processing — Click to open official conference page"><div><span class="rank-badge rank-astar">A*</span></div><div class="conf-name-cell"><div class="venue-plaque plaque-astar"><span class="conf-acronym">EMNLP</span><span class="conf-year">2027</span></div></div><div class="conf-meta-cell"><span class="domain-tag domain-NLP">NLP</span><span class="conf-place">Riviera Maya, Mexico · Nov 2-7, 2027</span></div><div class="status-cell"><span class="status-pill status-confirmed">✓ CONFIRMED</span></div><div class="deadline-cell"><span class="paper-group"><span class="paper-part">via ARR: Apr 5, 2027</span><span class="tz-tag">AoE</span></span></div><div class="countdown-cell cd-normal" data-cd-for="emnlp">99d 00h 11m 59s</div></a>
         </div>
       </div>
     </main>
@@ -779,6 +904,8 @@
       </div>
       <div class="footer-hints">
         <span><kbd class="kbd">Space</kbd> Pause</span>
+        <span><kbd class="kbd">A</kbd> Abs Size</span>
+        <span><kbd class="kbd">G</kbd> TV Scale</span>
         <span><kbd class="kbd">T</kbd> AoE/Local</span>
         <span><kbd class="kbd">R</kbd> Sync</span>
         <span><kbd class="kbd">F</kbd> Fullscreen</span>
@@ -1605,11 +1732,11 @@
         deadlineHtml = '<span class="paper-part">Continuous Rolling Submission</span><span class="tz-tag">OpenReview</span>';
       } else {
         var dStr = formatDisplayDate(rec.deadlineMs, rec.deadline, rec.timezone, showLocalTz);
-        deadlineHtml = '<span class="abs-part">Annual Dec Pause ·</span><span class="paper-part">Reopens ' + escapeHtml(dStr) + '</span>';
+        deadlineHtml = '<span class="abs-part">Annual Dec Pause</span><span class="paper-group"><span class="paper-part">Reopens ' + escapeHtml(dStr) + '</span></span>';
       }
     } else {
       var absShort = (rec.abstractDeadline && isNumFinite(rec.absMs)) ? formatShortMonthDay(rec.abstractDeadline, rec.absMs, showLocalTz) : "";
-      var absHtml = absShort ? '<span class="abs-part">Abs: ' + escapeHtml(absShort) + ' ·</span>' : "";
+      var absHtml = absShort ? '<span class="abs-part">Abs: ' + escapeHtml(absShort) + '</span>' : "";
       var oldHtml = "";
       if (rec.previousDeadline) {
         var oldMs = parseDeadlineToMs(rec.previousDeadline, rec.timezone);
@@ -1618,15 +1745,17 @@
       }
       var mainDateStr = formatDisplayDate(rec.deadlineMs, rec.deadline, rec.timezone, showLocalTz);
       var prefix = rec.noteTag ? (escapeHtml(rec.noteTag) + ": ") : "Paper: ";
-      deadlineHtml = absHtml + oldHtml + '<span class="paper-part">' + prefix + escapeHtml(mainDateStr) + '</span><span class="tz-tag">' + escapeHtml(tzLabel) + '</span>';
+      deadlineHtml = absHtml + '<span class="paper-group">' + oldHtml + '<span class="paper-part">' + prefix + escapeHtml(mainDateStr) + '</span><span class="tz-tag">' + escapeHtml(tzLabel) + '</span></span>';
     }
 
     var cdObj = computeCountdownDisplay(rec, nowMs);
     var yearDisplay = rec.rolling ? "Rolling" : rec.year;
+    var plaqueClass = rec.rank === "A*" ? "plaque-astar" : "plaque-a";
+    var longNameClass = String(rec.title || "").length >= 9 ? " long-name" : "";
 
     return '<a class="conf-line ' + rowModClass + '" href="' + escapeHtml(rec.link) + '" target="_blank" rel="noopener noreferrer" data-conf-key="' + escapeHtml(rec.key) + '" title="' + escapeHtml(rec.fullName) + ' — Click to open official conference page">' +
       '<div><span class="rank-badge ' + rankClass + '">' + escapeHtml(rec.rank) + '</span></div>' +
-      '<div class="conf-name-cell"><span class="conf-acronym">' + escapeHtml(rec.title) + '</span><span class="conf-year">' + escapeHtml(yearDisplay) + '</span></div>' +
+      '<div class="conf-name-cell"><div class="venue-plaque ' + plaqueClass + '"><span class="conf-acronym' + longNameClass + '">' + escapeHtml(rec.title) + '</span><span class="conf-year">' + escapeHtml(yearDisplay) + '</span></div></div>' +
       '<div class="conf-meta-cell"><span class="domain-tag domain-' + escapeHtml(rec.domain) + '">' + escapeHtml(rec.domain) + '</span><span class="conf-place">' + escapeHtml(rec.place || rec.fullName) + '</span></div>' +
       '<div class="status-cell"><span class="status-pill ' + statusClass + '">' + escapeHtml(rec.statusLabel) + '</span></div>' +
       '<div class="deadline-cell">' + deadlineHtml + '</div>' +
@@ -1662,6 +1791,10 @@
   var viewport = document.getElementById("viewport");
   var clockDisplay = document.getElementById("clockDisplay");
   var tzBtn = document.getElementById("tzBtn");
+  var sizeBtn = document.getElementById("sizeBtn");
+  var absDecBtn = document.getElementById("absDecBtn");
+  var absIncBtn = document.getElementById("absIncBtn");
+  var absSizeLabel = document.getElementById("absSizeLabel");
   var speedBtn = document.getElementById("speedBtn");
   var pauseBtn = document.getElementById("pauseBtn");
   var syncBtn = document.getElementById("syncBtn");
@@ -1671,9 +1804,23 @@
 
   var activeFilter = "ALL";
   var showLocalTz = false;
+  var SIZE_MODES = [
+    { key: "hall", cls: "", label: "Size: Hall TV" },
+    { key: "xl", cls: "size-xl", label: "Size: XL Hall" },
+    { key: "desk", cls: "size-desk", label: "Size: Desk" }
+  ];
+  var sizeIdx = 0;
+  var ABS_SIZES = [
+    { key: "s", cls: "abs-s", label: "Abs: S" },
+    { key: "m", cls: "abs-m", label: "Abs: M" },
+    { key: "l", cls: "abs-l", label: "Abs: L" },
+    { key: "xl", cls: "abs-xl", label: "Abs: XL" },
+    { key: "xxl", cls: "abs-xxl", label: "Abs: XXL" }
+  ];
+  var absSizeIdx = 2;
   var SPEED_STEPS = [0.5, 1.0, 1.5, 2.0];
   var speedIdx = 1;
-  var BASE_PX_PER_SEC = 28;
+  var BASE_PX_PER_SEC = 34;
   var manualPaused = false;
   var pointerHoveringRow = false;
   var lastPointerActivityMs = (new Date()).getTime();
@@ -2001,6 +2148,73 @@
       pauseBtn.className = manualPaused ? "btn-action paused" : "btn-action";
     }
   }
+  function applySizeIdx(idx) {
+    sizeIdx = idx % SIZE_MODES.length;
+    var rootEl = document.documentElement;
+    rootEl.className = trimStr(rootEl.className.replace(/\bsize-(xl|desk)\b/g, "") + " " + SIZE_MODES[sizeIdx].cls);
+    if (sizeBtn) sizeBtn.textContent = SIZE_MODES[sizeIdx].label;
+    measureLoopHeight();
+  }
+  function cycleSizeMode() {
+    applySizeIdx(sizeIdx + 1);
+    try {
+      if (typeof localStorage !== "undefined" && localStorage) {
+        localStorage.setItem("ai_conf_size_mode", SIZE_MODES[sizeIdx].key);
+      }
+    } catch (_e) {}
+  }
+  (function initSavedSize() {
+    var wanted = "";
+    try {
+      if (typeof location !== "undefined" && location.search) {
+        var m = location.search.match(/[?&]size=(hall|xl|desk)\b/i);
+        if (m) wanted = m[1].toLowerCase();
+      }
+      if (!wanted && typeof localStorage !== "undefined" && localStorage) {
+        wanted = String(localStorage.getItem("ai_conf_size_mode") || "");
+      }
+    } catch (_e) {}
+    for (var s = 0; s < SIZE_MODES.length; s++) {
+      if (SIZE_MODES[s].key === wanted) { applySizeIdx(s); break; }
+    }
+  })();
+
+  function applyAbsSizeIdx(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= ABS_SIZES.length) idx = ABS_SIZES.length - 1;
+    absSizeIdx = idx;
+    var rootEl = document.documentElement;
+    rootEl.className = trimStr(rootEl.className.replace(/\babs-(s|m|l|xl|xxl)\b/g, "") + " " + ABS_SIZES[absSizeIdx].cls);
+    if (absSizeLabel) absSizeLabel.textContent = ABS_SIZES[absSizeIdx].label;
+    if (absDecBtn) absDecBtn.disabled = (absSizeIdx === 0);
+    if (absIncBtn) absIncBtn.disabled = (absSizeIdx === ABS_SIZES.length - 1);
+    measureLoopHeight();
+  }
+  function saveAndApplyAbsSize(nextIdx) {
+    applyAbsSizeIdx(nextIdx);
+    try {
+      if (typeof localStorage !== "undefined" && localStorage) {
+        localStorage.setItem("ai_conf_abs_size", ABS_SIZES[absSizeIdx].key);
+      }
+    } catch (_e) {}
+  }
+  (function initSavedAbsSize() {
+    var wantedAbs = "";
+    try {
+      if (typeof location !== "undefined" && location.search) {
+        var ma = location.search.match(/[?&]abs=(s|m|l|xl|xxl)\b/i);
+        if (ma) wantedAbs = ma[1].toLowerCase();
+      }
+      if (!wantedAbs && typeof localStorage !== "undefined" && localStorage) {
+        wantedAbs = String(localStorage.getItem("ai_conf_abs_size") || "");
+      }
+    } catch (_e) {}
+    var found = false;
+    for (var a = 0; a < ABS_SIZES.length; a++) {
+      if (ABS_SIZES[a].key === wantedAbs) { applyAbsSizeIdx(a); found = true; break; }
+    }
+    if (!found) applyAbsSizeIdx(2);
+  })();
   function cycleSpeed() {
     speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
     if (speedBtn) speedBtn.textContent = SPEED_STEPS[speedIdx].toFixed(1) + "x";
@@ -2020,6 +2234,10 @@
   }
 
   if (tzBtn) tzBtn.addEventListener("click", function () { markActivity(); toggleTimezone(); }, false);
+  if (sizeBtn) sizeBtn.addEventListener("click", function () { markActivity(); cycleSizeMode(); }, false);
+  if (absDecBtn) absDecBtn.addEventListener("click", function () { markActivity(); saveAndApplyAbsSize(absSizeIdx - 1); }, false);
+  if (absIncBtn) absIncBtn.addEventListener("click", function () { markActivity(); saveAndApplyAbsSize(absSizeIdx + 1); }, false);
+  if (absSizeLabel) absSizeLabel.addEventListener("click", function () { markActivity(); saveAndApplyAbsSize((absSizeIdx + 1) % ABS_SIZES.length); }, false);
   if (pauseBtn) pauseBtn.addEventListener("click", function () { markActivity(); togglePause(); }, false);
   if (speedBtn) speedBtn.addEventListener("click", function () { markActivity(); cycleSpeed(); }, false);
   if (syncBtn) syncBtn.addEventListener("click", function () { markActivity(); runLiveSync(); }, false);
@@ -2045,6 +2263,11 @@
       runLiveSync();
     } else if (key === "f" || key === "F" || code === 70) {
       toggleFullscreen();
+    } else if (key === "g" || key === "G" || code === 71) {
+      cycleSizeMode();
+    } else if (key === "a" || key === "A" || code === 65) {
+      if (e.shiftKey) saveAndApplyAbsSize(absSizeIdx - 1);
+      else saveAndApplyAbsSize((absSizeIdx + 1) % ABS_SIZES.length);
     } else if ((key === "ArrowDown" || code === 40) && singleListHeight > 0 && scrollTrack) {
       scrollOffsetPx = (scrollOffsetPx + 52) % singleListHeight;
       scrollTrack.style.webkitTransform = "translate3d(0, " + (-scrollOffsetPx) + "px, 0)";
